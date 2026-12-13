@@ -3,6 +3,7 @@
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
 **Version:** 1.02 (First version: December 12, 2026; This version: December 13, 2026)  
 **Zenodo DOI (v1.02):** [10.5281/zenodo.25146587](https://doi.org/10.5281/zenodo.25146587) ([all versions: 10.5281/zenodo.25146586](https://doi.org/10.5281/zenodo.25146586))  
+**Hexagon:** [hexagon:2612.01616](https://hexagonmath.org/2612.01616)  
 **Companion paper:** *Hindry's (2007) Generalized Szpiro Conjecture Holds in All Dimensions* — Zenodo [10.5281/zenodo.25143999](https://doi.org/10.5281/zenodo.25143999) ([GitHub](https://github.com/david44hello/paper_hindry-2007-generalized-szpiro-all-dimensions))  
 
 ## Abstract
