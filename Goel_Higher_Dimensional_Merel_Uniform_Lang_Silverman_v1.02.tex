@@ -1,0 +1,1808 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Higher-Dimensional Merel Torsion Bounds and the Uniform Lang--Silverman Conjecture for Abelian Varieties over Number Fields},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\hFal}{h_{\mathrm{Fal}}}
+\newcommand{\hFalt}{h_{\mathrm{Falt}}}
+\newcommand{\hhat}{\hat{h}}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\trop}{\mathrm{trop}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\Ncell}{N_{\mathrm{cell}}}
+
+\title[Higher-Dimensional Merel and Uniform Lang--Silverman]{Higher-Dimensional Merel Torsion Bounds and the Uniform Lang--Silverman Conjecture for Abelian Varieties over Number Fields}
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 12, 2026. This version: December 13, 2026.}
+\subjclass[2020]{Primary 11G10, 11G50; Secondary 14G40, 14K15, 11G05}
+\keywords{Uniform boundedness of torsion, higher-dimensional Merel conjecture, Lang--Silverman conjecture, abelian varieties, Faltings height, Arakelov geometry}
+
+\begin{document}
+
+\begin{abstract}
+We prove that any linear generalized Szpiro inequality over $\Q$ (bounding the stable Faltings height linearly in the radical log-conductor) implies both the higher-dimensional Merel uniform torsion conjecture and the uniform Lang--Silverman canonical height lower bound conjecture for every $g$-dimensional abelian variety over every number field of degree at most $d$, without semistability or polarization restrictions. In particular, rational torsion is bounded in terms of $(g, d)$ alone, every point generating a Zariski-dense subgroup has canonical height at least a uniform positive multiple of $\max\{\hFal(A), 1\}$, and every non-torsion point has a uniform positive lower bound. Combined with our companion preprint (building on OpenAI's unrefereed December 2026 truncated Vojta preprint), this yields both conjectures across all $(g, d)$ via a direct Arakelov proof introducing an ideal-power jet construction, a three-case slope floor, a lattice box-coset bound in $\Z^8$, and a uniform Weil-restriction height comparison.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $A$ be an abelian variety of dimension $g \ge 1$ over a number field $K$ of degree $d_K := [K : \Q] \le d$, with stable Faltings height $\hFal(A)$ in the Deligne normalization (\S\ref{subsec:heights}) and absolute canonical N\'eron--Tate height $\hhat_L \colon A(\overline{\Q}) \to \R_{\ge 0}$ for a symmetric ample line bundle $L$ on $A/K$. Two longstanding uniformity conjectures govern its torsion and infinite-order rational points:
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  every node/.style={inner sep=1.8pt},
+  openfill/.style={fill=gray!13},
+  priorfill/.style={fill=green!38!lime!18},
+  priorpat/.style={pattern=vertical lines, pattern color=green!42!black!38},
+  newfill/.style={fill=green!50!teal!28},
+  newhatch/.style={pattern=north east lines, pattern color=green!42!black!55},
+  callout/.style={draw=black!55, fill=white, rounded corners=2pt, inner sep=2.2pt, align=center, line width=0.45pt},
+  gcallout/.style={draw=green!45!black, fill=white, rounded corners=2pt, inner sep=2.5pt, align=center, line width=0.65pt}
+]
+
+\node[font=\small\bfseries, anchor=south] at (7.50, 9.48)
+  {Higher-Dimensional Merel \& Uniform Lang--Silverman Across All $(g, d) \in \mathbb{Z}_{\ge 1}^2$};
+\node[font=\fontsize{6.6}{7.8}\selectfont, text=black!75, anchor=south] at (7.50, 9.10)
+  {Unrestricted abelian varieties of dimension $g \ge 1$ over number fields of degree $[K:\mathbb{Q}] \le d$ (arbitrary reduction \& polarization)};
+
+\node[font=\footnotesize\bfseries, anchor=south] at (3.65, 8.58) {BEFORE (Prior to This Paper)};
+\node[font=\fontsize{6.0}{7.0}\selectfont\itshape, text=black!70, anchor=south] at (3.65, 8.30)
+  {Open over number fields ($g \ge 2$ torsion; all $g \ge 1$ height)};
+
+\node[font=\footnotesize\bfseries, anchor=south] at (11.25, 8.58) {AFTER (This Paper)};
+\node[font=\fontsize{5.9}{6.9}\selectfont\itshape, text=green!35!black, anchor=south] at (11.25, 8.30)
+  {Proved from (1.1) (Thms.~1.1--1.2); Cor.~1.3 via [Goe26a, OAI26]};
+
+\node[font=\scriptsize\bfseries, anchor=west] at (0.28, 7.88)
+  {(a) Higher-Dimensional Merel (Uniform Torsion Boundedness): $\#A(K)_{\mathrm{tors}} \le B(g, d)$};
+
+\begin{scope}[shift={(0.90, 4.74)}]
+  \fill[priorfill] (0, 0) rectangle (1.48, 2.78);
+  \fill[priorpat]  (0, 0) rectangle (1.48, 2.78);
+  \fill[openfill]  (1.48, 0) rectangle (5.50, 2.78);
+  \foreach \gx in {2.48, 3.49, 4.50} {
+    \draw[gray!28, line width=0.35pt] (\gx, 0) -- (\gx, 2.78);
+  }
+  \foreach \dy in {0.60, 1.30, 2.00} {
+    \draw[gray!28, line width=0.35pt] (1.48, \dy) -- (5.50, \dy);
+  }
+  \draw[green!45!black, line width=0.75pt] (1.48, 0) -- (1.48, 2.78);
+  \draw[gray!50, dashed, line width=0.45pt] (5.50, 0) -- (5.50, 2.78) -- (0, 2.78);
+
+  \node[font=\fontsize{4.7}{5.7}\selectfont, align=center, text=green!28!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt] at (0.74, 1.44)
+    {\textbf{$g = 1$}\\ \textbf{Merel}\\ (1996)\\[1.5pt]
+     \fontsize{3.8}{4.7}\selectfont Mazur '77\\
+     \fontsize{3.8}{4.7}\selectfont Kamienny '92\\
+     \fontsize{3.8}{4.7}\selectfont Parent '99};
+
+  \node[font=\Large\bfseries, text=gray!65, fill=gray!13, inner sep=1.8pt, rounded corners=2pt] at (3.49, 2.16) {?};
+  \node[font=\fontsize{5.2}{6.3}\selectfont, text=black!85, align=center, fill=white, draw=gray!45, line width=0.4pt, rounded corners=2pt, inner sep=2.0pt] at (3.49, 0.98)
+    {\textbf{OPEN for all $g \ge 2,\ d \ge 1$}\\[1.5pt]
+     \fontsize{4.5}{5.5}\selectfont partial: CM [Sil88],\\
+     \fontsize{4.5}{5.5}\selectfont function fields [LY26, GG26, Lin26]};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.72, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 2.96);
+  \foreach \gx/\gl in {0.74/$1$, 1.98/$2$, 2.99/$3$, 3.99/$4$, 5.00/$\cdots$} {
+    \draw (\gx, 0) -- (\gx, -0.08);
+    \node[anchor=north, font=\fontsize{6.2}{7.2}\selectfont] at (\gx, -0.10) {\gl};
+  }
+  \foreach \dy/\dl in {0.60/$1$, 1.30/$2$, 2.00/$3$, 2.60/$\vdots$} {
+    \draw (0, \dy) -- (-0.08, \dy);
+    \node[anchor=east, font=\fontsize{6.2}{7.2}\selectfont] at (-0.10, \dy) {\dl};
+  }
+  \node[rotate=90, anchor=south, font=\fontsize{6.2}{7.2}\selectfont] at (-0.44, 1.39) {Degree $d$};
+\end{scope}
+
+\draw[->, line width=1.6pt, green!45!black] (7.02, 6.13) -- (7.74, 6.13);
+
+\begin{scope}[shift={(8.50, 4.74)}]
+  \fill[priorfill] (0, 0) rectangle (1.48, 2.78);
+  \fill[priorpat]  (0, 0) rectangle (1.48, 2.78);
+  \fill[newfill]   (1.48, 0) rectangle (5.50, 2.78);
+  \fill[newhatch]  (1.48, 0) rectangle (5.50, 2.78);
+  \draw[green!42!black, line width=0.80pt] (1.48, 0) -- (1.48, 2.78);
+  \draw[green!42!black, dashed, line width=0.50pt] (5.50, 0) -- (5.50, 2.78) -- (0, 2.78);
+
+  \node[font=\fontsize{4.8}{5.8}\selectfont, align=center, text=green!28!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.4pt, rounded corners=1.5pt] at (0.74, 1.44)
+    {\textbf{$g = 1$}\\ \textbf{Merel}\\ (1996)\\[2pt]
+     \fontsize{4.3}{5.3}\selectfont (intact)};
+
+  \node[gcallout, font=\fontsize{4.5}{5.5}\selectfont, inner sep=2.0pt] at (3.49, 1.44)
+    {\textbf{\color{green!35!black}PROVED from (1.1) ($g \ge 2,\ d \ge 1$)}\\[1.2pt]
+     $\#A(K)_{\mathrm{tors}} \le B(g, d)$\\
+     \fontsize{4.2}{5.1}\selectfont Direct Coleman-free Arakelov proof\\
+     \fontsize{4.1}{5.0}\selectfont Thm.~1.1 (uncond.\ from (1.1));\\[-0.5pt]
+     \fontsize{4.1}{5.0}\selectfont Cor.~1.3 via [Goe26a, OAI26]};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.72, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 2.96);
+  \foreach \gx/\gl in {0.74/$1$, 1.98/$2$, 2.99/$3$, 3.99/$4$, 5.00/$\cdots$} {
+    \draw (\gx, 0) -- (\gx, -0.08);
+    \node[anchor=north, font=\fontsize{6.2}{7.2}\selectfont] at (\gx, -0.10) {\gl};
+  }
+  \foreach \dy/\dl in {0.60/$1$, 1.30/$2$, 2.00/$3$, 2.60/$\vdots$} {
+    \draw (0, \dy) -- (-0.08, \dy);
+    \node[anchor=east, font=\fontsize{6.2}{7.2}\selectfont] at (-0.10, \dy) {\dl};
+  }
+\end{scope}
+
+\node[font=\scriptsize\bfseries, anchor=west] at (0.28, 4.02)
+  {(b) Uniform Lang--Silverman: $\hat{h}_L(P) \ge \kappa(g, d)\max\{h_{\mathrm{Fal}}(A), 1\}$ ($P \in A(K),\ \overline{\mathbb{Z}\cdot P}^{\mathrm{Zar}} = A$)};
+
+\begin{scope}[shift={(0.90, 0.88)}]
+  \fill[openfill] (0, 0) rectangle (5.50, 2.78);
+  \foreach \gx in {1.38, 2.41, 3.44, 4.47} {
+    \draw[gray!28, line width=0.35pt] (\gx, 0) -- (\gx, 2.78);
+  }
+  \foreach \dy in {0.60, 1.30, 2.00} {
+    \draw[gray!28, line width=0.35pt] (0, \dy) -- (5.50, \dy);
+  }
+  \draw[gray!50, dashed, line width=0.45pt] (5.50, 0) -- (5.50, 2.78) -- (0, 2.78);
+
+  \node[font=\Large\bfseries, text=gray!65, fill=gray!13, inner sep=1.8pt, rounded corners=2pt] at (2.75, 2.24) {?};
+  \node[font=\fontsize{5.4}{6.5}\selectfont, text=black!85, align=center, fill=white, draw=gray!45, line width=0.4pt, rounded corners=2pt, inner sep=2.2pt] at (2.75, 0.98)
+    {\textbf{OPEN for all $g \ge 1,\ d \ge 1$}\\[1.5pt]
+     \fontsize{4.5}{5.5}\selectfont prior: $g{=}1$ from Szpiro over $K$ [HS88];\\
+     \fontsize{4.5}{5.5}\selectfont away from boundary [Dav93, Paz10--13];\\
+     \fontsize{4.5}{5.5}\selectfont semistable fixed $K$ from linear Szpiro [GG26]};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.72, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 2.96);
+  \foreach \gx/\gl in {0.69/$1$, 1.90/$2$, 2.93/$3$, 3.96/$4$, 5.02/$\cdots$} {
+    \draw (\gx, 0) -- (\gx, -0.08);
+    \node[anchor=north, font=\fontsize{6.2}{7.2}\selectfont] at (\gx, -0.10) {\gl};
+  }
+  \node[anchor=north, font=\fontsize{6.4}{7.4}\selectfont] at (2.75, -0.36) {Abelian variety dimension $g$};
+  \foreach \dy/\dl in {0.60/$1$, 1.30/$2$, 2.00/$3$, 2.60/$\vdots$} {
+    \draw (0, \dy) -- (-0.08, \dy);
+    \node[anchor=east, font=\fontsize{6.2}{7.2}\selectfont] at (-0.10, \dy) {\dl};
+  }
+  \node[rotate=90, anchor=south, font=\fontsize{6.2}{7.2}\selectfont] at (-0.44, 1.39) {Degree $d$};
+\end{scope}
+
+\draw[->, line width=1.6pt, green!45!black] (7.02, 2.27) -- (7.74, 2.27);
+
+\begin{scope}[shift={(8.50, 0.88)}]
+  \fill[newfill]  (0, 0) rectangle (5.50, 2.78);
+  \fill[newhatch] (0, 0) rectangle (5.50, 2.78);
+  \draw[green!42!black, dashed, line width=0.50pt] (5.50, 0) -- (5.50, 2.78) -- (0, 2.78);
+
+  \node[gcallout, font=\fontsize{5.0}{6.0}\selectfont] at (2.75, 1.44)
+    {\textbf{\color{green!35!black}PROVED from (1.1) ($g \ge 1,\ d \ge 1$)}\\[1.5pt]
+     $\hat{h}_L(P) \ge \kappa(g, d)\max\{h_{\mathrm{Fal}}(A), 1\}$ ($\overline{\mathbb{Z}\cdot P}^{\mathrm{Zar}}{=}A$)\\
+     \fontsize{4.35}{5.25}\selectfont Arbitrary $L$ \& reduction ($g{=}1$ from $\mathbb{Q}$-Szpiro; cf.\ [HS88])\\
+     \fontsize{4.35}{5.25}\selectfont Thm.~1.2 from (1.1); Cor.~1.3 via [Goe26a, OAI26]};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.72, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 2.96);
+  \foreach \gx/\gl in {0.69/$1$, 1.90/$2$, 2.93/$3$, 3.96/$4$, 5.02/$\cdots$} {
+    \draw (\gx, 0) -- (\gx, -0.08);
+    \node[anchor=north, font=\fontsize{6.2}{7.2}\selectfont] at (\gx, -0.10) {\gl};
+  }
+  \node[anchor=north, font=\fontsize{6.4}{7.4}\selectfont] at (2.75, -0.36) {Abelian variety dimension $g$};
+  \foreach \dy/\dl in {0.60/$1$, 1.30/$2$, 2.00/$3$, 2.60/$\vdots$} {
+    \draw (0, \dy) -- (-0.08, \dy);
+    \node[anchor=east, font=\fontsize{6.2}{7.2}\selectfont] at (-0.10, \dy) {\dl};
+  }
+\end{scope}
+
+\begin{scope}[shift={(0.20, -0.04)}]
+  \draw[gray!45, rounded corners=2pt, fill=white, line width=0.45pt] (0, -0.23) rectangle (14.55, 0.23);
+  \fill[priorfill] (0.24, -0.09) rectangle (0.66, 0.09);
+  \fill[priorpat]  (0.24, -0.09) rectangle (0.66, 0.09);
+  \draw[green!45!black, line width=0.55pt] (0.24, -0.09) rectangle (0.66, 0.09);
+  \node[anchor=west, font=\fontsize{6.0}{7.0}\selectfont] at (0.76, 0) {Previously proved ($g = 1$ torsion)};
+
+  \fill[openfill] (4.82, -0.09) rectangle (5.24, 0.09);
+  \draw[gray!60, line width=0.50pt] (4.82, -0.09) rectangle (5.24, 0.09);
+  \node[anchor=west, font=\fontsize{6.0}{7.0}\selectfont] at (5.34, 0) {Open (\textbf{?})};
+
+  \fill[newfill]  (7.05, -0.09) rectangle (7.47, 0.09);
+  \fill[newhatch] (7.05, -0.09) rectangle (7.47, 0.09);
+  \draw[green!40!black, line width=0.60pt] (7.05, -0.09) rectangle (7.47, 0.09);
+  \node[anchor=west, font=\fontsize{6.0}{7.0}\selectfont] at (7.57, 0) {\textbf{Proved here} (from linear Szpiro, and via [Goe26a, OAI26])};
+\end{scope}
+\end{tikzpicture}
+\caption{Before and after this paper on the $(g, d)$ parameter quadrant for unrestricted abelian varieties of dimension $g \ge 1$ over number fields of degree $[K : \Q] \le d$ (arbitrary reduction and arbitrary symmetric ample polarization $L$). Top row: higher-dimensional Merel uniform torsion boundedness (Theorem~\ref{thm:merel}, preserving Merel's $g = 1$ column intact). Bottom row: the uniform Lang--Silverman canonical height lower bound for rational points $P \in A(K)$ with $\overline{\Z\cdot P}^{\Zar} = A$ (Theorem~\ref{thm:lang-silverman}). Both implications from the linear generalized Szpiro inequality \eqref{eq:szpiro-Q} are proved unconditionally in this paper; building on the unrefereed December 2026 preprints \cite[Corollary~1.2(1)]{Goe26a} and \cite{OAI26} yields Corollary~\ref{cor:combined-oai}.}
+\label{fig:merel-ls}
+\end{figure}
+
+\begin{enumerate}
+\item \emph{Higher-dimensional Merel (Uniform Boundedness for Torsion):} Does there exist $B(g, d) < \infty$, depending only on $g$ and $d$, such that $\#A(K)_{\tors} \le B(g, d)$ for every $g$-dimensional $A/K$ with $[K : \Q] \le d$? For $g = 1$, this was proved over $\Q$ by Mazur \cite{Maz77}, for small degrees by Kamienny and Mazur \cite{Kam92,KM95}, and effectively for all $d \ge 1$ by Merel \cite{Mer96} (with explicit prime-power bounds by Parent \cite{Par99}). For $g \ge 2$, prior unconditional bounds cover products of elliptic curves, CM varieties \cite{Sil88}, and $\ell$-primary torsion in $1$-parameter families \cite{CT12a,CT12b,EHK12,JSX26}; see also \cite{Poo12,HS00}.
+\item \emph{Uniform Lang--Silverman Height Lower Bound Conjecture \cite{Lan78,Sil81,Sil84}:} Does there exist $\kappa(g, d) > 0$, depending only on $g$ and $d$, such that for every $g$-dimensional $A/K$ with $[K : \Q] \le d$, every symmetric ample $L$ on $A/K$, and every $P \in A(K)$ with $\Z\cdot P$ Zariski dense in $A$,
+\[
+\hhat_L(P) \;\ge\; \kappa(g, d)\cdot \max\bigl\{\hFal(A),\, 1\bigr\}\,?
+\]
+Lang \cite[p.~92]{Lan78} originally posed this height lower bound for elliptic curves in terms of the minimal discriminant, and Silverman \cite{Sil81,Sil84} established early cases and formulated the higher-dimensional conjecture in terms of the Faltings height. For $g = 1$, Hindry and Silverman \cite{HS88} deduced Lang's conjecture from Szpiro's conjecture over $K$ (with unconditional refinements for bounded-degree fields in \cite{Dav97,Pet06}). For $g \ge 2$, prior results over number fields cover CM varieties \cite{DH00} and restricted families bounded away from the moduli boundary \cite{Dav93,Paz10,Paz12,Paz13}, while R\'emond \cite{Rem18} studied equivalences among uniformity conjectures and deduced torsion boundedness indirectly from Coleman's endomorphism-finiteness conjecture \cite[Theorem~1.1(3)]{Rem18}.
+\end{enumerate}
+
+Over characteristic-$0$ function fields, Deligne's Arakelov inequality enabled major 2026 breakthroughs: Looper and Yap \cite{LY26} (March 2026 preprint) and Gao and Gu \cite{GG26} (August 2026 preprint) proved both uniform torsion boundedness and the Lang--Silverman conjecture for traceless abelian varieties, while Huang \cite{Hua26} (December 2026 preprint) sharpened the uniform torsion bound in the everywhere-good-reduction case. Over global function fields $\F_q(T)$, Lin \cite{Lin26} (December 2026 preprint) proved uniform torsion boundedness by positive-characteristic methods. Over number fields, Dolce and Zucconi \cite{DZ26} (December 2026 preprint) bounded torsion along curves of bounded genus inside a fixed abelian variety, while Gao and Gu \cite[Theorem~1.9]{GG26} deduced both conjectures over a fixed number field $K$ for semistable abelian varieties from linear generalized Szpiro conjectures \cite[Conjectures~1.7 and~12.1]{GG26}---noting in \cite[\S10 and footnote~8]{GG26} that their function-field treatment of tame potentially good reduction extends to number fields whenever semistability is acquired over a tamely ramified extension, while leaving open both generalized Szpiro itself and arbitrary wildly ramified non-semistable reduction over number fields \cite[\S1.2.2]{GG26}.
+
+\subsection{Main results}
+\label{subsec:main-results}
+
+The central results of this paper are completely unconditional implications from a single, level-structure-free linear generalized Szpiro inequality over $\Q$ (bounding the stable Faltings height linearly in the radical log-conductor):
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior bounds and the results proved in this paper (unconditionally from Hypothesis~\textup{(S)}---the linear generalized Szpiro inequality \eqref{eq:szpiro-Q} with constants $C_1^{\Q}, C_2$---in Theorems~\ref{thm:merel}--\ref{thm:lang-silverman}, and building on the unrefereed December 2026 preprints \cite{Goe26a,OAI26} in Corollary~\ref{cor:combined-oai}).}
+\label{tab:before-after}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}@{}}
+\toprule
+\textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+Higher-dimensional Merel $\#A(K)_{\tors} \le B(g, d)$ proved unconditionally for $g = 1$ \cite{Maz77,Kam92,Mer96,Par99}; for $g \ge 2$ over number fields, prior bounds cover products of elliptic curves, CM varieties \cite{Sil88}, $1$-parameter $\ell$-primary families \cite{CT12a,CT12b,EHK12,JSX26}, semistable (or tame potentially good) fixed-$K$ varieties assuming linear Szpiro \cite{GG26}, and R\'emond's indirect deduction from Coleman's conjecture \cite{Rem18}. &
+\textbf{Higher-dimensional Merel for all $g, d \ge 1$} without semistability or polarization restrictions: proved unconditionally from Hypothesis~\textup{(S$_{8gd}$)} (Theorem~\ref{thm:merel}; direct Arakelov proof independent of Coleman's conjecture, explicit in $(C_1^{\Q}, C_2)$), and deduced building on the unrefereed preprints \cite{Goe26a,OAI26} (Corollary~\ref{cor:combined-oai}). \\
+\addlinespace[4pt]
+Uniform Lang--Silverman $\hhat_L(P) \ge \kappa(g, d)\max\{\hFal(A), 1\}$ known for $g = 1$ from Szpiro over $K$ \cite{HS88} (cf.\ \cite{Sil81,Dav97,Pet06}), for CM varieties \cite{DH00} and restricted $g \ge 2$ families away from the boundary \cite{Dav93,Paz10,Paz12,Paz13}, over char.-$0$ function fields \cite{LY26,GG26}, and for semistable (or tame potentially good) fixed-$K$ varieties assuming linear Szpiro \cite{GG26}. &
+\textbf{Full Uniform Lang--Silverman Conjecture for all $g, d \ge 1$}, arbitrary symmetric ample $L$, and arbitrary reduction: proved unconditionally from Hypothesis~\textup{(S$_{8gd}$)} (Theorem~\ref{thm:lang-silverman}, including uniform positive lower bounds for all non-torsion points), and deduced building on \cite{Goe26a,OAI26} (Corollary~\ref{cor:combined-oai}). \\
+\addlinespace[4pt]
+Arakelov slope framework of \cite{GG26} worked over a fixed base field $K$ under semistability (or tame potentially good reduction), using a single proper subvariety in the pigeonhole reduction of \cite[\S12.5]{GG26}. &
+\textbf{Four standalone ingredients:} mixed-characteristic $\calI^n$ jet construction at tame potentially good primes (\S\ref{sec:jets}), three-case linear slope floor (\S\ref{sec:merel}), $\Z^8$ lattice box-coset union bound (\S\ref{subsec:box-cosets}), and uniform Weil-restriction Faltings-height comparison (\S\ref{subsec:weil-res}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{quote}
+\textbf{Hypothesis~(S$_r$).} \emph{For each integer $1 \le g' \le r$, there exist constants $C_1^{\Q}(g'), C_2(g') > 0$, depending only on $g'$, such that every $g'$-dimensional abelian variety $A/\Q$ satisfies}
+\begin{equation}
+\label{eq:szpiro-Q}
+\hFal(A) \;\le\; C_1^{\Q}(g')\sum_{p \in \Bad(A/\Q)} \log p + C_2(g').
+\end{equation}
+\end{quote}
+We write \emph{Hypothesis~\textup{(S)}} when Hypothesis~\textup{(S$_r$)} holds for every $r \ge 1$. Note that omitting any fixed dimension-only finite set $S_{G'}$ (with $G' := 8g'$) of places of $\Q$ from the sum in \eqref{eq:szpiro-Q}---and partitioning $\Bad(A/\Q) \setminus S_{G'} = B_{\mathrm{mult}}(A/\Q) \sqcup B_{\mathrm{pg}}(A/\Q)$ via the semistable level field of \S\ref{subsec:prime-partition}---is strictly equivalent to \eqref{eq:szpiro-Q} up to shifting $C_2(g')$ by the dimension-only constant $C_1^{\Q}(g')\sum_{p \in S_{G'}\setminus\{\infty\}}\log p$. Observe also a key structural trade-off: Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} require \eqref{eq:szpiro-Q} \emph{only over $\Q$} (with no field-discriminant term), at the cost of assuming it up to dimension $8gd$ (via Weil restriction from $K$ to $\Q$ and Zarhin's trick).
+
+Our two main theorems establish unconditionally that Hypothesis~\textup{(S$_{8gd}$)} implies both higher-dimensional Merel uniform torsion boundedness and the full uniform Lang--Silverman height lower bound conjecture across all dimensions, degrees, polarizations, and reduction types:
+
+\begin{theorem}[Higher-Dimensional Merel from Linear Non-Semistable Szpiro]
+\label{thm:merel}
+Let $g, d \ge 1$ be integers, and assume Hypothesis~\textup{(S$_{8gd}$)}. Then there exists a constant $B(g, d) < \infty$, given by an explicit recursive formula in terms of $g$, $d$, and the constants $\{(C_1^{\Q}(r), C_2(r))\}_{1 \le r \le 8gd}$, such that for every number field $K$ with $[K : \Q] \le d$ and every $g$-dimensional abelian variety $A/K$ (of arbitrary polarization and arbitrary reduction type),
+\begin{equation}
+\label{eq:merel-main}
+\#A(K)_{\tors} \;\le\; B(g, d).
+\end{equation}
+In particular, $\#J(C)(K)_{\tors} \le B(g, d)$ for every smooth projective geometrically connected curve $C/K$ of genus $g$.
+\end{theorem}
+
+\begin{theorem}[Uniform Lang--Silverman Conjecture from Linear Non-Semistable Szpiro]
+\label{thm:lang-silverman}
+Let $g, d \ge 1$ be integers, and assume Hypothesis~\textup{(S$_{8gd}$)}. Then there exist constants $\kappa(g, d) > 0$ and $\kappa_{\mathrm{nt}}(g, d) > 0$, given by explicit recursive formulas in terms of $g$, $d$, and the constants $\{(C_1^{\Q}(r), C_2(r))\}_{1 \le r \le 8gd}$, such that for every number field $K$ with $[K : \Q] \le d$, every $g$-dimensional abelian variety $A/K$ (of arbitrary reduction type), and every symmetric ample line bundle $L$ on $A/K$:
+\begin{enumerate}
+\item For every rational point $P \in A(K)$ whose cyclic subgroup $\Z\cdot P$ is Zariski dense in $A$,
+\begin{equation}
+\label{eq:ls-main}
+\hhat_L(P) \;\ge\; \kappa(g, d)\cdot \max\bigl\{\hFal(A),\, 1\bigr\}.
+\end{equation}
+\item For every non-torsion rational point $P \in A(K) \setminus A(K)_{\tors}$, letting $A' := (\overline{\Z\cdot P}^{\Zar})^\circ \subseteq A$,
+\begin{equation}
+\label{eq:ls-nt}
+\hhat_L(P) \;\ge\; \kappa_{\mathrm{nt}}(g, d)\cdot \max\bigl\{\hFal(A'),\, 1\bigr\} \;\ge\; \kappa_{\mathrm{nt}}(g, d) \;>\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+In our companion preprint \cite[Corollary~1.2(1), eq.~(1.4)]{Goe26a}, we prove Hypothesis~\textup{(S$_r$)} for every $r \ge 1$ with the explicit leading slope $C_1^{\Q}(g') = (g' + 1)/2$ (in fact $g'/2 + \varepsilon$ for any $\varepsilon > 0$), building on the bounded-degree truncated Vojta inequality for projective pairs of log general type in the recent (unrefereed) December 11, 2026 preprint \cite[Theorems~B and~14.1]{OAI26}. Combining Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} with \cite[Corollary~1.2(1)]{Goe26a} yields the following consequence (Figure~\ref{fig:merel-ls} and Table~\ref{tab:before-after}):
+
+\begin{corollary}[Consequence via \cite{Goe26a} and \cite{OAI26}]
+\label{cor:combined-oai}
+Building on the unrefereed December 2026 preprints \cite[Theorems~B and~14.1]{OAI26} and \cite[Corollary~1.2(1)]{Goe26a}, the uniform torsion bound \eqref{eq:merel-main} and the uniform canonical height lower bounds \eqref{eq:ls-main}--\eqref{eq:ls-nt} hold for all integers $g, d \ge 1$, every number field $K$ with $[K : \Q] \le d$, every $g$-dimensional abelian variety $A/K$ of arbitrary reduction, and every symmetric ample line bundle $L$ on $A/K$.
+\end{corollary}
+
+Note that for the torsion statement alone, R\'emond \cite[Theorem~1.1(3)]{Rem18} established an indirect deduction from Coleman's endomorphism-finiteness conjecture (see also \cite{AVA18,OSZ21} and Remark~\ref{rem:coleman-free}). The distinct contribution of Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} is a completely standalone, direct Arakelov deduction from linear generalized Szpiro \eqref{eq:szpiro-Q} alone, yielding explicit recursive constants and proving the uniform Lang--Silverman height lower bound simultaneously.
+
+\subsection{Method, novelty, and structure of the paper}
+\label{subsec:method}
+
+Inspired by the perturbed-metric Arakelov, multiplicity, and cotangent-slope framework of \cite{GG26} (reproving every needed step self-containedly from published, peer-reviewed literature---such as \cite{Gau19,GR25,dJS22}---while crediting \cite[Proposition~8.1, Lemma~10.3, and \S\S12.4--12.5]{GG26} for parallel ideas), we introduce four standalone ingredients---independent of \cite{Goe26a,OAI26} and invoking no unrefereed preprints---to pass from the linear generalized Szpiro inequality \eqref{eq:szpiro-Q} to Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} without assuming semistability, principal polarization, or a fixed base field:
+\begin{enumerate}
+\item \emph{Mixed-characteristic ordinary ideal-power $\calI^n$ jet engine (\S\ref{sec:jets}).} At a prime $p \in B_{\mathrm{pg}}(A/\Q)$ of potentially good bad reduction outside $S_G$, the inertia group $I$ of $K'/\Q$ is cyclic of tame order $e_p \le D_G$ acting nontrivially on the good special fiber $A_s$ of the N\'eron model $\calA$ over $\calO_{K'_w}$. Its fixed scheme $Z = A_s^I$ is a smooth proper closed subgroup of codimension $q \ge 1$ containing the reduction of every $x \in A(\Q)$. Rather than constructing weighted formal thickenings, we modify the integral section lattice $E_m = H^0(\calA, \calL^m)$ locally by $T_{m,n} = \pi_w^{-\lfloor n/2\rfloor} H^0(\calA, \calI^n\calL^m)$ for the ordinary $n$-th power of the ideal $\calI$ of $Z$ in the total scheme $\calA$. The conormal sequence gives a tight length bound (Lemma~\ref{lem:index-jet}) yielding a positive log-volume gain proportional to $\Delta_{\mathrm{pg}}$, while forcing large leading-jet valuations in \emph{every} direction (including directions transverse to $Z$). At semistable places $w \mid p \in B_{\mathrm{mult}}$, nonnegative metric perturbations vanishing on all unramified local points allow a single positive mixed-intersection term and control vertical poles uniformly (Lemmas~\ref{lem:finite-pert}--\ref{lem:hilbert-samuel}).
+\item \emph{Three-case universal linear slope floor (\S\ref{subsec:slope-floor}).} Combining \eqref{eq:szpiro-Q} with a Cauchy--Schwarz inequality via de Jong--Shokrieh \cite{dJS22} on $B_{\mathrm{mult}}$, the tame floor $\Delta_{\mathrm{pg}} \ge S_{\mathrm{pg}}/D_G$ on $B_{\mathrm{pg}}$, and the archimedean Siegel-reduction trace floor $\Delta_\infty \ge \frac{\sqrt{3}}{2} g$ on the bounded-height/wild-$S_G$ regime yields $\Delta_{\mathrm{tot}}(A, L) \ge c_*(g)\max\{\hFal(A), 1\}$ uniformly for all $A/\Q$ and all $L$ (Proposition~\ref{prop:slope-floor}). Coupling this with Gaudron--R\'emond's minimal polarization bound \cite[Theorem~1.1]{GR14b}, strong dimension induction with minimal-polarization cancellation, outer Zarhin's trick, and Weil restriction proves Theorem~\ref{thm:merel} directly, without invoking Coleman's conjecture (\S\ref{subsec:merel-proof}--\S\ref{subsec:merel-cor}).
+\item \emph{Self-contained $\Z^8$ lattice box-coset union bound (\S\ref{subsec:box-cosets}).} After line-bundle Zarhin's trick (Lemma~\ref{lem:zarhin}, eliminating all dependence on $h^0(A, L)$), Proposition~\ref{prop:small-points} covers small points of $Z(A)(\Q)$ across $\Ncell(8g)$ archimedean cells by boundedly many cosets of \emph{cell-dependent} proper abelian subvarieties $A'_j \subsetneq Z(A)$. Pulling back to the integer box $\calB_{R_0} = \{0, \dots, R_0\}^8 \subset \Z^8$ along the map $\psi(a_1, \dots, a_8) = \pi([a_1]P, \dots, [a_8]P)$ and summing the corank-controlled intersections directly (Lemma~\ref{lem:box-cosets}) bypasses any need for a single cell-independent subvariety and handles all $\hFal(A) \in \R$ uniformly (Proposition~\ref{prop:ls-Q}).
+\item \emph{Uniform Weil-restriction Faltings-height comparison (\S\ref{subsec:weil-res}).} Passing from $K$ ($[K:\Q] \le d$) to $\Q$ via $A_1 = \Res_{K/\Q}(A)$ encounters the failure of isogeny invariance of $\hFal$ over number fields and arbitrary $\Disc(K)$. Lemma~\ref{lem:weil-res-height} bridges this gap with a constant depending only on $(g, d)$ by combining R\'emond's exact-sequence superadditivity \cite[Corollary~1.2]{Rem22}, Bost's universal lower bound \cite{Bos96}, Gaudron--R\'emond's minimal-isogeny theorem \cite[Theorem~1.4]{GR14b}, and Faltings's isogeny formula \cite{Fal83}.
+\end{enumerate}
+
+Note on effectivity: our internal reductions in Sections~\ref{sec:jets}--\ref{sec:lang-silverman} produce explicit recursive formulas for $B(g, d)$, $\kappa(g, d)$, and $\kappa_{\mathrm{nt}}(g, d)$ in terms of $(C_1^{\Q}, C_2)$ and explicit constants; thus Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} are effective whenever Hypothesis~(S) is effective. In Corollary~\ref{cor:combined-oai}, because Hypothesis~\textup{(S$_{8gd}$)} is invoked in dimension $8gd \ge 8 \ge 2$ where \cite[Theorem~B]{OAI26} is proved ineffectively (\cite[p.~4]{OAI26}), the resulting constants inherit that ineffectivity (see \cite[Open Question~6.1]{Goe26a} for $g \ge 2$ and Open Question~6.1 below).
+
+\medskip\noindent\textbf{Structure of the paper.}
+Section~\ref{sec:prelim} sets up Faltings height normalizations, external height inequalities, and the prime partition over $\Q$. Section~\ref{sec:jets} builds the mixed-characteristic ordinary ideal-power jet engine and proves the master evaluation bound (Proposition~\ref{prop:master-eval}). Section~\ref{sec:merel} establishes the three-case linear slope floor, proves Theorem~\ref{thm:merel}, and records its corollaries. Section~\ref{sec:lang-silverman} develops line-bundle Zarhin's trick, the $\Z^8$ box-coset union bound, and the Weil-restriction height descent to prove Theorem~\ref{thm:lang-silverman} and Corollary~\ref{cor:combined-oai}. Section~\ref{sec:discussion} discusses limitations and two open questions.
+
+\section{Preliminaries, height normalizations, and prime partition}
+\label{sec:prelim}
+
+\subsection{Faltings height normalizations and external inequalities}
+\label{subsec:heights}
+
+Let $K$ be a number field of degree $d_K := [K : \Q]$ with finite places $M_K^0$ and archimedean places $M_{K,\infty}$. Put $N_v := \#(\calO_K/\frakp_v)$ for $v \in M_K^0$, $N_v := e$ for real $v$, and $N_v := e^2$ for complex $v$, so that $\sum_{v \in M_{K,\infty}} \log N_v = d_K$. Throughout, $\log$ denotes the natural logarithm.
+
+For an abelian variety $A/K$ of dimension $g \ge 1$ with N\'eron model identity component $f \colon \calA \to \Spec \calO_K$, put $\omega_A := 0^*\Omega^g_{\calA/\calO_K} = f_*\Omega^g_{\calA/\calO_K}$. As in our companion paper \cite[\S2.1]{Goe26a} (following \cite[(3.8)--(3.11)]{Hin07} and \cite[\S2.3.1, (2.2)]{GG26}), we use the Deligne--Bost metric normalization: for each complex embedding $\sigma \colon K \hookrightarrow \C$, equip $\omega_A \otimes_\sigma \C$ with
+\[
+\|\alpha\|_\sigma^2 \;:=\; \frac{1}{(2\pi)^g}\int_{A_\sigma(\C)} |\alpha \wedge \bar{\alpha}| \qquad (\alpha \in \omega_A \otimes_\sigma \C),
+\]
+define the unstable N\'eron Faltings height $\hFalt(A/K) := d_K^{-1}\widehat{\deg}(\overline{\omega}_A)$, and define the \emph{stable Faltings height} by $\hFal(A) := \hFalt(A_{K'}/K')$ for any finite extension $K'/K$ over which $A_{K'}$ has semistable reduction everywhere. This is invariant under field extensions and $\Gal(\overline{\Q}/\Q)$-conjugation, satisfies $\hFal(A^\vee) = \hFal(A)$ \cite{Ray85}, and relates to Faltings's original normalization $h_F(A)$ \cite{Fal83,GR14b,Rem22} by
+\begin{equation}
+\label{eq:faltings-conv}
+\hFal(A) \;=\; h_F(A) + \frac{g}{2}\log\pi.
+\end{equation}
+
+For a symmetric ample line bundle $L$ on $A/K$, $\hhat_L \colon A(\overline{\Q}) \to \R_{\ge 0}$ denotes the \emph{absolute} canonical N\'eron--Tate height \cite[Theorem~B.5.6]{HS00}, which is invariant under base-field extension and simultaneous $\Gal(\overline{\Q}/\Q)$-conjugation $(A, L, P) \mapsto (A^\sigma, L^\sigma, P^\sigma)$, satisfies $\hhat_L([m]P) = m^2 \hhat_L(P)$ for all $m \in \Z$, and is functorial under morphisms of abelian varieties.
+
+We record the five external height inequalities used below, stated uniformly in our Deligne normalization $\hFal(A)$:
+\begin{enumerate}
+\item \emph{Bost's universal lower bound \cite{Bos96}:} In the Deligne normalization, \cite[Corollary~8.4]{GR14a} (cited in \cite[\S1]{Rem22}) directly yields \eqref{eq:bost} (equivalently $h_F(A) \ge -g\log(\pi\sqrt{2})$ in Faltings's normalization):
+\begin{equation}
+\label{eq:bost}
+\hFal(A) \;\ge\; -\frac{g}{2}\log(2\pi) \;=:\; -\kappa_{\mathrm{Bost}}\, g \qquad (\kappa_{\mathrm{Bost}} = \tfrac{1}{2}\log(2\pi) < 0.92).
+\end{equation}
+\item \emph{R\'emond's exact-sequence superadditivity \cite[Corollary~1.2]{Rem22}:} Invariant under adding any constant multiple of $\dim A$; for every short exact sequence $0 \to A' \to A \to A/A' \to 0$ of abelian varieties over a number field,
+\begin{equation}
+\label{eq:remond-super}
+\hFal(A') + \hFal(A/A') \;\le\; \hFal(A).
+\end{equation}
+\item \emph{Faltings's isogeny inequality \cite[Lemma~5]{Fal83}, \cite[Proposition~2.1]{Rem22}:} For any isogeny $\phi \colon A \to B$ of degree $N$ over a number field,
+\begin{equation}
+\label{eq:faltings-isog}
+\bigl|\hFal(B) - \hFal(A)\bigr| \;\le\; \frac{1}{2}\log N.
+\end{equation}
+\item \emph{Gaudron--R\'emond minimal polarization and isogeny bounds \cite[Theorems~1.1 and~1.4]{GR14b}:} For a $g$-dimensional abelian variety $A$ over a number field $k$, set $\alpha(g) := 2^{10} g^3$ and
+\begin{equation}
+\label{eq:gr-omega}
+\omega(A) \;:=\; \Bigl((14g)^{64g^2} [k:\Q]\max\bigl\{h_F(A),\; \log[k:\Q],\; 1\bigr\}^2\Bigr)^{\alpha(g)}.
+\end{equation}
+Then: (a) by \cite[Theorem~1.1, p.~2058]{GR14b}, $A$ admits a $k$-rational symmetric ample line bundle $L_0$ whose degree satisfies $\deg_{L_0}(A) = g!\, h^0(A, L_0) \le \omega(A)$; and (b) by \cite[Theorem~1.4, pp.~2058 and~2060]{GR14b}, for any extension $K/k$ and any abelian variety $A'/k$ that is $K$-isogenous to $A$, there exists a $K$-isogeny $A \to A'$ of degree at most $\omega(A)$.
+\item \emph{Non-archimedean boundary height comparison from de Jong--Shokrieh \cite[Theorems~A and~B, Corollary~7.2]{dJS22} (cf.\ \cite[(8.2) and Proposition~8.1]{GG26}):} For any semistable $g$-dimensional abelian variety $A/K$ with geometric N\'eron component groups $\Phi_v$ and toric ranks $r_v \ge 1$ at $v \in \Bad(A/K)$,
+\begin{equation}
+\label{eq:djs-boundary}
+h_{\partial,\mathrm{fin}}(A) \;:=\; \frac{1}{d_K}\sum_{v \in \Bad(A/K)} (\#\Phi_v)^{1/r_v}\log N_v \;\le\; 96\,\hFal(A) + 96g\log(\pi\sqrt{2}).
+\end{equation}
+Indeed, apply \cite[Theorem~A]{dJS22} (stated in Faltings's normalization $h_F$ with constant $\kappa_0 = \log(\pi\sqrt{2})$ and non-archimedean factor $2/d_K$) to the principally polarized semistable abelian variety $B := Z(A) = A^4 \times (A^\vee)^4$ of dimension $G = 8g$ (Lemma~\ref{lem:zarhin}, using any $K$-rational symmetric ample line bundle on $A$, e.g.\ $L_0$ from (4a)). Because the N\'eron--Tate height of the theta divisor is nonnegative, the archimedean local invariants are positive by Jensen's inequality, and $\hFal(B) = h_F(B) + \frac{G}{2}\log\pi \ge h_F(B)$, we obtain $\hFal(B) \ge -G\log(\pi\sqrt{2}) + \frac{2}{d_K}\sum_{v \in \Bad(B/K)} I(B_v, \lambda_v)\log N_v$. At each $v \in \Bad(B/K)$ of toric rank $r := r_v(B) \ge 1$, \cite[Theorem~B and Corollary~7.2]{dJS22} express $2 I(B_v, \lambda_v)$ as the tropical moment $\int_{\mathrm{Vor}(0)} \|\nu\|^2\, d\mu_L(\nu)$ of a Voronoi polytope $\mathrm{Vor}(0) \subset \R^r$ of Euclidean volume $\mathrm{vol}(\mathrm{Vor}(0)) = \sqrt{\#\Phi_v(B)}$, where $\mu_L$ denotes the Lebesgue measure on $\R^r$ normalized to give $\mathrm{Vor}(0)$ unit volume (i.e.\ $d\mu_L = \mathrm{vol}(\mathrm{Vor}(0))^{-1}\, d\mathrm{vol}$). Rearranging $\mathrm{Vor}(0)$ to a Euclidean ball $B_R \subset \R^r$ of the same Euclidean volume $v_r R^r = \sqrt{\#\Phi_v(B)}$ minimizes $\int \|\nu\|^2\,d\mu_L$ and gives $2 I(B_v, \lambda_v) \ge \frac{r}{r+2}R^2 = \frac{r}{(r+2)v_r^{2/r}}(\#\Phi_v(B))^{1/r} \ge \frac{1}{12}(\#\Phi_v(B))^{1/r}$ (since $B_1^r \subset [-1,1]^r$ forces $v_r \le 2^r$, so $v_r^{-2/r} \ge \frac{1}{4}$ and $\frac{r}{4(r+2)} \ge \frac{1}{12}$ for all $r \ge 1$). Finally, Grothendieck's monodromy pairing \cite[Expos\'e~IX, \S11.5]{SGA7} gives $r_v(A^\vee) = r_v(A)$ and $\#\Phi_v(A^\vee) = \#\Phi_v(A)$, whence $(\#\Phi_v(B))^{1/r_v(B)} = ((\#\Phi_v(A))^8)^{1/(8r_v(A))} = (\#\Phi_v(A))^{1/r_v(A)}$ and $h_{\partial,\mathrm{fin}}(B) = h_{\partial,\mathrm{fin}}(A)$; multiplying by $12$ and using $\hFal(B) = 8\hFal(A)$ yields \eqref{eq:djs-boundary}.
+\end{enumerate}
+
+\subsection{Dimension-only parameters and prime partition over \texorpdfstring{$\Q$}{Q}}
+\label{subsec:prime-partition}
+
+Fix $g \ge 1$ and define the dimension-only constants:
+\[
+G \;:=\; 8g, \qquad n_G \;:=\; 24(4G + 1) \;=\; 768g + 24 \;>\; 12G, \qquad D_G \;:=\; \#\GSp_{2G}(\Z/n_G\Z).
+\]
+Fix any finite set $S_G$ of places of $\Q$ depending solely on $g$ and containing $\{p \le D_G\} \cup \{p \mid n_G\} \cup \{\infty\}$ (for instance, when combining with \cite[Corollary~1.2(1)]{Goe26a}, one takes $S_G = \{p \le D_G\} \cup \{p \mid n_G\} \cup S_{\mathrm{mod}}(G) \cup \{\infty\}$ as in \cite[\S2.2]{Goe26a}, where $S_{\mathrm{mod}}(G)$ is the bad-reduction prime set of the chosen toroidal model of $\calA_G(n_G)^\circ$).
+
+For any $g$-dimensional abelian variety $A/\Q$:
+\begin{itemize}
+\item Set $Z(A) := A^4 \times (A^\vee)^4$, of dimension $G = 8g$. By Zarhin's trick \cite{Zar74} (proved in line-bundle form in Lemma~\ref{lem:zarhin}), $Z(A)$ carries a $\Q$-rational principal polarization; moreover $\hFal(Z(A)) = 8\hFal(A)$ (by \cite{Ray85}), and $Z(A)$ has the exact same bad primes as $A$ over every number field.
+\item Let $K' := \Q(Z(A)[n_G])$. The $\Q$-rational principal polarization on $Z(A)$ induces a $\Gal(\overline{\Q}/\Q)$-equivariant symplectic Weil pairing on $Z(A)[n_G] \cong (\Z/n_G\Z)^{2G}$, embedding $\Gal(K'/\Q)$ into $\GSp_{2G}(\Z/n_G\Z)$; thus $K'/\Q$ is Galois of degree $d_{K'} := [K' : \Q] \le D_G$. Moreover, $Z(A)_{K'}$---hence $A_{K'}$ and every abelian subvariety $A'_{K'}$---has \emph{semistable reduction everywhere} over $K'$ by Raynaud's criterion \cite[Expos\'e~IX, Proposition~4.7]{SGA7} (since $3 \mid n_G$ and $8 \mid n_G$, full $3$-torsion is $K'$-rational at residue characteristics $p \neq 3$ and full $8$-torsion at $p = 3$).
+\item Partition the bad primes of $A/\Q$ outside $S_G$ as
+\[
+\Bad(A/\Q) \setminus S_G \;=\; B_{\mathrm{mult}}(A/\Q) \;\sqcup\; B_{\mathrm{pg}}(A/\Q),
+\]
+where $p \in B_{\mathrm{mult}}(A/\Q)$ if $A_{K'}$ has bad (strictly semistable, toric rank $r_w \ge 1$) reduction at the places $w \mid p$ of $K'$, and $p \in B_{\mathrm{pg}}(A/\Q)$ if $A_{K'}$ has good reduction at $w \mid p$ while $A/\Q$ has bad reduction at $p$. Because $p > D_G \ge [K' : \Q]$ for every $p \notin S_G$, the extension $K'/\Q$ is at most tamely ramified at every $p \in B_{\mathrm{mult}}(A/\Q) \sqcup B_{\mathrm{pg}}(A/\Q)$ (and unramified outside $S_G \cup \Bad(A/\Q)$ by N\'eron--Ogg--Shafarevich \cite[Theorem~1]{ST68}).
+\end{itemize}
+
+\section{A section with large leading jets at rational points}
+\label{sec:jets}
+
+We work in the setup of \S\ref{subsec:prime-partition}. This entire section is standalone and uses no height upper bound from Hypothesis~(S). It adapts the metric-perturbation and multiplicity method of \cite[\S\S3--7, 10]{GG26} to arbitrary non-semistable reduction over $\Q$. The key new local input is vanishing along an ordinary power of the ideal of the inertia-fixed subgroup in a mixed-characteristic model at tame potentially good primes, which controls leading jets in all directions (including transverse ones) without weighted formal thickenings. Two further simplifications streamline the semistable and global estimates: nonnegative metric perturbations retain a single positive mixed-intersection term, and testing on all finite unramified extensions detects vertical poles on the full N\'eron model cleanly.
+
+\subsection{Statement and conventions}
+\label{subsec:jets-statement}
+
+Let $A/\Q$ have dimension $g \ge 1$, let $L$ be a symmetric ample line bundle defined over $\Q$ with a fixed rigidification at the origin, and put $h := h^0(A, L)$ and $H := \max\{\hFal(A), 1\}$. Degrees below are intersection degrees, so $\deg_L A = g!\, h$. Let $K' = \Q(Z(A)[n_G])$ be the Galois semistable field of \S\ref{subsec:prime-partition}, with $d_{K'} := [K' : \Q] \le D_G$. (Any Galois semistable field of degree at most $D_G$ works identically, with the prime partition made using that field.)
+
+At each finite place $w \mid p$ of $K'$, set $N_w := \#k_w = p^{f_w}$, $|\pi_w|_w := N_w^{-1}$ for a uniformizer $\pi_w$, and $e_p := e(w/p)$; thus $\log\|\cdot\|_w$ already incorporates the local degree $e_p f_w$. At infinity we sum over all embeddings $\sigma \colon K' \hookrightarrow \C$ with the ordinary complex norm (equivalently, complex places with weight $2$ and real places with weight $1$). We endow $L$ with its canonical adelic metrics, $\Lie A_{K'}$ with its N\'eron lattices at finite places and the Hermitian form of $L$ at infinity, cotangents with the dual metrics, and symmetric powers with the quotient metrics from tensor powers.
+
+For $w \mid p \in B_{\mathrm{mult}}(A/\Q)$, let $\Phi_w$ denote the geometric component group of the N\'eron model of $A_{K'_w}$ and $r_w \ge 1$ its toric rank. Define the three nonnegative normalized local slope totals
+\begin{equation}
+\label{eq:delta-defs}
+\begin{aligned}
+\Delta_{\mathrm{mult}}(A)
+  &:= \frac{1}{d_{K'}}\sum_{w \mid p \in B_{\mathrm{mult}}} (\#\Phi_w)^{-1/r_w}\log N_w
+   = \sum_{p \in B_{\mathrm{mult}}} \frac{\log p}{e_p(\#\Phi_w)^{1/r_w}},\\
+\Delta_{\mathrm{pg}}(A)
+  &:= \frac{1}{d_{K'}}\sum_{w \mid p \in B_{\mathrm{pg}}} \log N_w
+   = \sum_{p \in B_{\mathrm{pg}}} \frac{\log p}{e_p},\\
+\Delta_\infty(A, L)
+  &:= \Tr(Y), \qquad
+\Delta_{\mathrm{tot}}(A, L)
+  := \Delta_{\mathrm{mult}}(A) + \Delta_{\mathrm{pg}}(A) + \Delta_\infty(A, L).
+\end{aligned}
+\end{equation}
+In the right-hand sums over $p$, any place $w \mid p$ may be chosen: Galois conjugacy over $\Q$ and $\sum_{w \mid p} e_p f_w = d_{K'}$ yield both equalities.
+
+Here $\tau = X + iY$ is a Siegel-reduced period matrix of a principally polarized quotient $\rho \colon (A_\C, L_\C) \to (A_{\mathrm{pp}}, L_{\mathrm{pp}})$ whose polarization pulls back to that of $L$. Explicitly, in a symplectic basis of the period lattice of $A_\C$ with elementary divisors $d_1 \mid \dots \mid d_g$ for the alternating form of $L$, dividing the first vector of each pair by $d_i$ enlarges the period lattice to a unimodular one and gives a quotient isogeny $\rho$ preserving the Hermitian form upstairs; there are finitely many such quotients and our estimates hold for every choice. Since $\tau = X + iY$ is Siegel-reduced, $Y = (y_{ij})$ is Minkowski-reduced ($0 < y_{11} \le \dots \le y_{gg}$), $y_{gg} \ge \Tr(Y)/g$, and $|\tau_{11}| \ge 1$, $|X_{11}| \le 1/2$ imply $y_{11} \ge \sqrt{3}/2$, hence $\Delta_\infty(A, L) \ge y_* := \frac{\sqrt{3}}{2} g$.
+
+In Betti coordinates on $A_{\mathrm{pp}}(\C)$, write $\rho(x) = a + \tau b \pmod{\Z^g + \tau\Z^g}$. Partition the $b$-torus $(\R/\Z)^g$ into $\Ncell(g) := (2g(g+2))^g$ products of half-open intervals of length $(2g(g+2))^{-1}$; their preimages in $A(\Q)$ under $\rho$ are our \emph{archimedean cells}. For any finite nonempty subset $\Gamma \subset A(\Q)$ contained in a single cell, set
+\begin{equation}
+\label{eq:N-def}
+\Gamma^{[\le g]} := \{x_1 + \dots + x_g : x_i \in \Gamma \cup \{0\}\}, \qquad
+N := \min_{A' \subsetneq A} \left(\#\frac{\Gamma + A'}{A'} \cdot \frac{h^0(A', L|_{A'})}{h}\right)^{\!\frac{1}{g - \dim A'}},
+\end{equation}
+where the minimum runs over all proper abelian subvarieties $A' \subsetneq A$ defined over $\Q$ (including $\{0\}$) and $\#((\Gamma + A')/A')$ counts distinct geometric cosets represented by $\Gamma$. The minimum is attained because $\#((\Gamma + A')/A')$ and $h^0(A', L|_{A'})$ are positive integers for each codimension $g - \dim A' \in \{1, \dots, g\}$; moreover, since $\Gamma \subset A(\Q)$ and $A'$ is defined over $\Q$, $A(\Q) \cap A'(\overline{\Q}) = A'(\Q)$, so $\#((\Gamma + A')/A') = \#((\Gamma + A'(\Q))/A'(\Q))$. By \cite[Lemma~6.1, pp.~729--730]{GR25}, because $\Gamma$ is $\Q$-rational and $L$ is defined over $\Q$, the minimum over strict abelian subvarieties of $A$ defined over $\Q$ coincides with the geometric minimum over all strict abelian subvarieties of $A_{\overline{\Q}}$.
+
+\begin{proposition}[Master evaluation and slope ratio]
+\label{prop:master-eval}
+There exist explicit positive constants $\lambda_0$, $\alpha_{\mathrm{mult}}$, $\alpha_{\mathrm{pg}}$, $\alpha_\infty$, $c_{\mathrm{sm}}$, and $C_{\mathrm{eval}}$ depending only on $g$. Put $\alpha := \min(\alpha_{\mathrm{mult}}, \alpha_{\mathrm{pg}}, \alpha_\infty)$ and $N_{\mathrm{thresh}} := 8g^2/\lambda_0$. For any finite nonempty $\Gamma \subset A(\Q)$ contained in one archimedean cell with $N > N_{\mathrm{thresh}}$, and for every sufficiently large integer $m$, there exist a nonzero section $s' \in H^0(A_{K'}, L^m)$ and a point $x \in \Gamma^{[\le g]}$ with vanishing order $\ell := \ord_x s'$ satisfying
+\begin{equation}
+\label{eq:master-jet}
+\begin{aligned}
+0 \;\le\; \ell &\;\le\; \frac{g^2 m}{N} + \frac{g}{d_{K'}}, \qquad \frac{\ell}{m} \;<\; \frac{\lambda_0}{4},\\
+-\frac{1}{d_{K'}}\sum_w \log\|\operatorname{jet}_\ell s'(x)\|_w
+  &\;\ge\; m\bigl(\alpha_{\mathrm{mult}}\Delta_{\mathrm{mult}} + \alpha_{\mathrm{pg}}\Delta_{\mathrm{pg}} + \alpha_\infty\Delta_\infty\bigr).
+\end{aligned}
+\end{equation}
+In particular, if $\max_{y \in \Gamma} \hhat_L(y) \le c_{\mathrm{sm}}\,\Delta_{\mathrm{tot}}(A, L)$ (including the case $\Gamma \subseteq A(\Q)_{\tors}$), then
+\begin{equation}
+\label{eq:master-N-bound}
+N \;\le\; \max\!\left\{N_{\mathrm{thresh}},\;\; C_{\mathrm{eval}}\,\frac{H + \log h}{\Delta_{\mathrm{tot}}(A, L)}\right\}.
+\end{equation}
+\end{proposition}
+
+Notice that no uniform lower threshold for $m$ as $A$ and $L$ vary is asserted, and no upper bound on $\Delta_{\mathrm{pg}}$ in terms of $\hFal(A)$ is needed; the alternative $N \le N_{\mathrm{thresh}}$ in \eqref{eq:master-N-bound} is essential when $\Delta_{\mathrm{pg}}$ is arbitrarily large (e.g.\ on twists).
+
+\subsection{A tame fixed locus and its integral vanishing conditions}
+\label{subsec:tame-fixed}
+
+Fix a place $w \mid p \in B_{\mathrm{pg}}(A/\Q)$ of $K'$, let $R_w := \calO_{K'_w}$, $\pi := \pi_w$, $k_w := R_w/(\pi)$, and let $\calA \to \Spec R_w$ be the abelian scheme (N\'eron model) with generic fiber $A_{K'_w}$ and special fiber $A_s$. The unique rigidified cubical extension $\calL$ of $L$ to $\calA$ is relatively ample, and its model metric is the canonical metric \cite[\S5]{dJS22}; in particular $L_s := \calL|_{A_s}$ has degree $g!\, h$. By the N\'eron mapping property, the semilinear descent action of $\Gal(K'_w/\Q_p)$ extends to $\calA$. On the special fiber $A_s$, the inertia subgroup $I \subseteq \Gal(K'_w/\Q_p)$ acts by $k_w$-group automorphisms and preserves $L_s$ by uniqueness of the rigidified cubical extension. Because $p > D_G \ge [K' : \Q]$, $I$ is cyclic of order $e = e_p$ prime to $p$.
+
+\begin{lemma}[Tame inertia-fixed subgroup]
+\label{lem:fixed-locus}
+The fixed scheme $Z := A_s^I$ is a smooth closed subgroup scheme of $A_s$ of pure codimension $1 \le q \le g$. Every rational point $x \in A(\Q)$ reduces into $Z$. For every integer $m \ge 1$,
+\begin{equation}
+\label{eq:h0-Z}
+h^0\bigl(Z, L_s^m|_Z\bigr) \;\le\; 3^q e^{q+1}\frac{g!}{(g - q)!}\, m^{g-q} h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choosing a generator $\gamma$ of the cyclic group $I$, $Z = \ker(\gamma - \id_{A_s})$ is a closed subgroup scheme of $A_s$. To see smoothness, let $T_0 \hookrightarrow T$ be a square-zero thickening of affine $k_w$-schemes with ideal $J$, and let $f_0 \colon T_0 \to Z$ be a morphism. Because $A_s$ is smooth and $T$ is affine (so the lifting obstruction in $H^1(T_0, \mathcal{H}om_{\calO_{T_0}}(f_0^*\Omega^1_{A_s/k_w}, J))$ vanishes), $f_0$ lifts globally to a morphism $f \colon T \to A_s$, and the set of lifts is a torsor under $\operatorname{Hom}_{\calO_{T_0}}(f_0^*\Omega^1_{A_s/k_w}, J)$, on which $I$ acts affinely. Since $e = \#I$ is invertible in $k_w$, averaging the $I$-orbit of $f$ in this affine space produces an $I$-invariant lift $T \to Z$. Thus $Z$ is formally smooth of finite presentation, hence smooth. Over $\overline{k_w}$, its connected components are translates of its neutral abelian subvariety $Z^\circ$, so $Z$ has pure codimension $q := g - \dim Z$.
+
+If $I$ acted trivially on $A_s$, then for any prime $\ell \neq p$ reduction would equivariantly identify $A[\ell^\infty](\overline{\Q_p}) \cong A_s[\ell^\infty](\overline{k_w})$; since $A_{K'_w}$ has good reduction, $I_{K'_w}$ acts trivially on $T_\ell(A)$, so absolute inertia at $p$ acts trivially on $\overline{k_w}$ and through $I = I_{\Q_p}/I_{K'_w}$ on $A_s$, hence trivially on $T_\ell(A)$. By the N\'eron--Ogg--Shafarevich criterion \cite[Theorem~1]{ST68}, $A$ would have good reduction over $\Q_p$, contradicting $p \in B_{\mathrm{pg}}(A/\Q)$. Therefore $Z \subsetneq A_s$ and $1 \le q \le g$. For any $x \in A(\Q)$, its integral section $\Spec R_w \to \calA$ is $I$-invariant by uniqueness, so its reduction lies in $Z$.
+
+To bound $h^0(Z, L_s^m|_Z)$, we give a self-contained equivariant degree bound directly on $Z$ (cf.\ \cite[Lemma~10.3]{GG26}). On $A_{s,\overline{k_w}}$, consider $L_{\mathrm{eq}} := \bigl(\bigotimes_{\gamma \in I} \gamma^* L_s\bigr)^{\otimes 3}$. By Lefschetz's theorem for abelian varieties, the third power of an ample line bundle is very ample; $L_{\mathrm{eq}}$ is naturally $I$-linearized by permuting tensor factors and is numerically equivalent to $3e L_s$. Because $e = \#I$ is invertible in $\overline{k_w}$, the linear $I$-action on $H^0(A_{s,\overline{k_w}}, L_{\mathrm{eq}})$ is diagonalizable, so in the resulting $I$-equivariant projective embedding $A_{s,\overline{k_w}} \hookrightarrow \PP^M$, the fixed locus $(\PP^M)^I$ is a disjoint union of at most $e$ projective eigenspaces. For any projective subscheme $X \subset \PP^M$ and any linear subspace $\Lambda = \bigcap_{j=1}^c H_j \subset \PP^M$, intersecting successively with the hyperplanes $H_j$---retaining irreducible components already contained in $H_j$ and applying B\'ezout's theorem to each component meeting $H_j$ properly---inductively keeps the sum of degrees of all reduced irreducible components of $X \cap \Lambda$ bounded above by $\deg(X)$, even in the presence of excess intersection. Applying this to $A_{s,\overline{k_w}}$ and summing over the at most $e$ eigenspaces yields
+\[
+(3e)^{g-q} \deg_{L_s}(Z) \;\le\; e (3e)^g \deg_{L_s}(A_s) \;=\; e (3e)^g g!\, h.
+\]
+On each connected component $C$ of $Z_{\overline{k_w}}$ (a translate of an abelian variety of dimension $g - q$), Riemann--Roch and Mumford's vanishing theorem for the ample bundle $L_s^m|_C$ give $h^0(C, L_s^m|_C) = m^{g-q}\deg_{L_s}(C)/(g-q)!$ (also valid when $g - q = 0$). Summing over components gives \eqref{eq:h0-Z}.
+\end{proof}
+
+Let $\calI \subset \calO_{\calA}$ be the ideal sheaf of $Z$ in the \emph{total scheme} $\calA$. For integers $m, n \ge 1$, put
+\[
+E_m := H^0(\calA, \calL^m), \qquad R_m := m^g h, \qquad S_{m,n} := H^0(\calA, \calI^n \calL^m), \qquad T_{m,n} := \pi^{-\lfloor n/2 \rfloor} S_{m,n}.
+\]
+By torsion-freeness and generic Riemann--Roch, $E_m$ is a free $R_w$-module of rank $R_m$, and it coincides with the canonical sup-norm unit ball in $H^0(A_{K'_w}, L^m)$: integral sections have norm at most $1$, and any pole along the generic point of $A_s$ is detected at a smooth point over a finite unramified extension avoiding the horizontal zero divisor. Moreover $\pi^n E_m \subset S_{m,n}$.
+
+\begin{lemma}[Index and leading jet at a tame potentially good prime]
+\label{lem:index-jet}
+For all integers $m, n \ge 1$,
+\begin{equation}
+\label{eq:length-bound}
+\length_{R_w}(E_m / S_{m,n}) \;\le\; \binom{n + q}{q + 1} h^0\bigl(Z, L_s^m|_Z\bigr).
+\end{equation}
+Moreover, for every nonzero $s' \in T_{m,n}$ and every $x \in A(\Q)$ of vanishing order $\ell := \ord_x s'$,
+\begin{equation}
+\label{eq:pg-jet}
+-\log\|\operatorname{jet}_\ell s'(x)\|_w \;\ge\; \bigl(\lceil n/2 \rceil - \ell\bigr)\log N_w.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both closed immersions $Z \hookrightarrow A_s \hookrightarrow \calA$ are regular: locally around any point of $Z$, $\pi$ followed by lifts of $q$ local equations for $Z$ in $A_s$ forms a regular sequence generating $\calI$. The conormal exact sequence is
+\[
+0 \longrightarrow \calO_Z \xrightarrow{\;\cdot\pi\;} \calI/\calI^2 \longrightarrow N^\vee_{Z/A_s} \longrightarrow 0.
+\]
+By translation invariance on the smooth subgroup scheme $Z \subset A_s$, the conormal bundle $N^\vee_{Z/A_s}$ is trivial of rank $q$ (isomorphic to $(\Lie A_s / \Lie Z)^\vee \otimes_{k_w} \calO_Z$). No splitting of the sequence is required: the associated graded sheaf $\bigoplus_{i \ge 0} \calI^i/\calI^{i+1}$ is the symmetric algebra $\Sym^\bullet(\calI/\calI^2)$, and in degree $i$ the filtration induced by the subline $\calO_Z \hookrightarrow \calI/\calI^2$ has successive quotients isomorphic to $\Sym^{i-j}(N^\vee_{Z/A_s}) \cong \calO_Z^{\binom{i - j + q - 1}{q - 1}}$ for $0 \le j \le i$, hence total rank $\sum_{j=0}^i \binom{j + q - 1}{q - 1} = \binom{i + q}{q}$ of copies of $\calO_Z$. Using the injection $E_m / S_{m,n} \hookrightarrow H^0(\calA, \calL^m \otimes \calO_{\calA}/\calI^n)$ and subadditivity of length on global sections along the filtration by $\calI^i/\calI^{i+1}$ ($0 \le i < n$), where each $\calO_Z$-graded piece contributes at most $h^0(Z, L_s^m|_Z)$ to the $R_w$-length, we obtain
+\[
+\length_{R_w}(E_m / S_{m,n}) \;\le\; \sum_{i=0}^{n-1} \binom{i + q}{q} h^0(Z, L_s^m|_Z) \;=\; \binom{n + q}{q + 1} h^0(Z, L_s^m|_Z),
+\]
+proving \eqref{eq:length-bound}.
+
+For \eqref{eq:pg-jet}, let $\bar{x} \in Z(k_w)$ be the reduction of $x \in A(\Q)$ (Lemma~\ref{lem:fixed-locus}). Choose smooth formal coordinates $t_1, \dots, t_g$ along the integral section extending $x$, so that $\widehat{\calO}_{\calA, \bar{x}} \cong R_w[[t_1, \dots, t_g]]$ with $x$ cut out by $(t_1, \dots, t_g)$. Because $Z$ passes through $\bar{x}$, the ideal $\calI \widehat{\calO}_{\calA, \bar{x}}$ is contained in the maximal ideal $\mathfrak{m}_{\bar{x}} = (\pi, t_1, \dots, t_g)$. In an integral trivialization of $\calL^m$ at $\bar{x}$, the power series of $\pi^{\lfloor n/2 \rfloor} s' \in S_{m,n}$ therefore lies in $(\pi, t_1, \dots, t_g)^n$. Every homogeneous term of degree $\ell$ in $(t_1, \dots, t_g)$ thus has every coefficient divisible by $\pi^{\max(n - \ell, 0)}$. Dividing back by $\pi^{\lfloor n/2 \rfloor}$ shows that the leading homogeneous Taylor form of degree $\ell$ of $s'$---which represents $\operatorname{jet}_\ell s'(x)$ in $\Sym^\ell((\Lie \calA)^\vee) \otimes x^*\calL^m$ with no factorial denominators (and with canonical norm $1$ on the integral trivialization of $\calL^m$ at $\bar{x}$)---lies in $\pi^{\lceil n/2 \rceil - \ell}$ times the integral lattice (since $\max(n - \ell, 0) - \lfloor n/2 \rfloor \ge n - \ell - \lfloor n/2 \rfloor = \lceil n/2 \rceil - \ell$ for every $\ell \ge 0$). This establishes \eqref{eq:pg-jet} in every tangent direction, including directions transverse to $Z$.
+\end{proof}
+
+Set $C_{\mathrm{deg}}(g) := (g + 1)^{g+1} 3^g D_G^{g+1} g!$. For any $0 < \lambda \le \min\bigl(\frac{1}{2}, \frac{1}{16 C_{\mathrm{deg}}(g)}\bigr)$ and $n := \lfloor \lambda m \rfloor$, combining \eqref{eq:h0-Z}, \eqref{eq:length-bound}, $e \le D_G$, and $\binom{n+q}{q+1} \le ((g+1)n)^{q+1}$ bounds $\length_{R_w}(E_m / S_{m,n})$ by $C_{\mathrm{deg}}(g)\lambda^{q+1} m R_m \le \frac{\lambda}{16} m R_m$. Hence for all $m \ge 8/\lambda$, noting $\lfloor n/2 \rfloor = \lfloor \lambda m / 2 \rfloor \ge \frac{\lambda}{2} m - 1$, the change in local log Haar volume at $w$ satisfies
+\begin{equation}
+\label{eq:pg-vol-gain}
+\log\frac{\vol T_{m,n}}{\vol E_m}
+\;=\; \bigl(\lfloor n/2 \rfloor R_m - \length_{R_w}(E_m / S_{m,n})\bigr)\log N_w
+\;\ge\; \frac{\lambda}{4}\, m R_m \log N_w.
+\end{equation}
+This is a pure determinant gain; no containment $E_m \subset T_{m,n}$ is required.
+
+\subsection{Nonnegative perturbations at semistable and infinite places}
+\label{subsec:perturbations}
+
+For each archimedean cell, we perturb the canonical adelic metric $\overline{L}$ to a continuous semipositive adelic metric $\overline{P}$ on the same line bundle $L$ by writing $\|\cdot\|_{P,w} = e^{-u_w}\|\cdot\|_{L,w}$ with $u_w \ge 0$. Set $u_w := 0$ at every finite place $w$ not lying above $B_{\mathrm{mult}}(A/\Q)$ (including all places above $S_G$ and $B_{\mathrm{pg}}(A/\Q)$; the lattice modification at $B_{\mathrm{pg}}$ is performed separately in \S\ref{subsec:hilbert-samuel}). Write $\mu_w := c_1(\overline{L})_w^g / \deg_L A$ for the canonical Chambert-Loir / Monge--Amp\`ere probability measure at $w$.
+
+\begin{lemma}[Nonnegative finite perturbations at $B_{\mathrm{mult}}$]
+\label{lem:finite-pert}
+There exists an explicit constant $b_{\mathrm{mult}} = b_{\mathrm{mult}}(g) > 0$ depending only on $g$ such that for every place $w \mid p \in B_{\mathrm{mult}}(A/\Q)$, there is a continuous function $u_w \ge 0$ on $A^{\mathrm{an}}_{K'_w}$ defining a semipositive metric $\overline{P}_w$, vanishing at every point over \emph{every finite unramified extension} of $K'_w$, and satisfying
+\begin{equation}
+\label{eq:finite-pert-mean}
+\int u_w\, d\mu_w \;\ge\; b_{\mathrm{mult}}\,(\#\Phi_w)^{-1/r_w}\log N_w.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work first over the completion of the maximal unramified extension $\widehat{(K'_w)^{\mathrm{unr}}}$, measuring tropical coordinates in valuation units $\ord_w(\pi_w) = 1$. By semistability, the torus of the Raynaud extension splits over a finite unramified extension. Let $X$ be its character lattice, $U := X^\vee$ (of rank $r := r_w \ge 1$), and $Y_{\mathrm{per}} \subset U$ the period lattice, so the tropical torus is $U_\R / Y_{\mathrm{per}}$. We recall three standard facts:
+\begin{enumerate}
+\item By \cite[\S\S6--7, Lemma~7.1 and Corollary~7.2]{dJS22}, the tropicalization of all unramified points lies in $U / Y_{\mathrm{per}}$ and $[U : Y_{\mathrm{per}}] = \#\Phi_w$ (the geometric component group). The polarization $L$ induces a positive-definite symmetric bilinear form $b$ on $U_\R$ satisfying $b(y, z) = \langle \lambda(y), z \rangle$ for $y \in Y_{\mathrm{per}}$, $z \in U_\R$, where $\lambda \colon Y_{\mathrm{per}} \to X$ is the polarization lattice map. In a $\Z$-basis of $U$, the Gram matrix $Q$ of $b$ satisfies
+\[
+\det Q \;=\; \frac{[X : \lambda(Y_{\mathrm{per}})]}{[U : Y_{\mathrm{per}}]} \;\ge\; (\#\Phi_w)^{-1}.
+\]
+\item A $Y_{\mathrm{per}}$-periodic function $f$ on $U_\R$ such that $\frac{1}{2}b(z, z) + f(z)$ is convex defines a semipositive metric upon multiplying the canonical metric by $N_w^{-f \circ \trop}$ \cite[Remark~8.1.3, Proposition~8.3.1, and (8.8)]{BGJK25} (see also \cite[\S4.3, Proposition~4.9, and Theorem~4.10]{GS23}): the canonical potential has Hessian $Q$ in valuation units up to an affine term, and rescaling by $\log N_w$ preserves convexity.
+\item The tropical pushforward of $\mu_w$ is normalized Haar probability measure on $U_\R / Y_{\mathrm{per}}$. Indeed, over $\C_p$, for any torsion point $t$ killed by an integer $a > 0$, $[a]^*\overline{L} \cong \overline{L}^{a^2}$ isometrically and $[a] \circ t_t = [a]$, so $\mu_w$ is invariant under translation by torsion; dividing periods by $a$ in the Raynaud extension shows that torsion points tropicalize onto the dense subgroup $\bigcup_{a \ge 1} a^{-1}Y_{\mathrm{per}}/Y_{\mathrm{per}} \subset U_\R/Y_{\mathrm{per}}$, forcing Haar measure.
+\end{enumerate}
+
+Let $v_r$ be the Euclidean volume of the unit ball in $\R^r$ and set $k_r := 4 v_r^{-2/r}$. By Minkowski's convex body theorem applied to the dual lattice $X$ with quadratic form $Q^{-1}$, there exists $0 \neq u \in X$ with $\rho_u := u^t Q^{-1} u \le k_r (\det Q)^{-1/r}$. Define
+\[
+f(z) \;:=\; \frac{1 - \cos(2\pi\langle u, z \rangle)}{4\pi^2 \rho_u}.
+\]
+Then $f \ge 0$, $f$ is $U$-periodic, and $f$ vanishes on $U$ (hence on all unramified points). By Cauchy--Schwarz, the Hessian of $f$ is bounded below by $-u u^t / \rho_u \ge -Q$, so $\frac{1}{2}b(z, z) + f(z)$ is convex. Since $u \neq 0$, Haar integration gives $\int f = (4\pi^2 \rho_u)^{-1} \ge (4\pi^2 k_r)^{-1}(\#\Phi_w)^{-1/r}$.
+
+Finally, $f \circ \trop$ is defined over the finite unramified splitting field of the torus; averaging over its finite Galois group descends $f \circ \trop$ to $A^{\mathrm{an}}_{K'_w}$ while preserving nonnegativity, vanishing on all finite unramified points, semipositivity, and the canonical integral \cite[Proposition~8.4.2 and \S8.4.3]{BGJK25}. Taking $u_w$ to be this descended average multiplied by $\log N_w$ and setting $b_{\mathrm{mult}} := \min_{1 \le r \le g} (4\pi^2 k_r)^{-1}$ gives \eqref{eq:finite-pert-mean}.
+\end{proof}
+
+\begin{lemma}[Nonnegative archimedean perturbation]
+\label{lem:inf-pert}
+There exist explicit positive constants $b_\infty = b_\infty(g)$ and $r_0 = r_0(g)$ depending only on $g$ such that for each archimedean cell, there is a complex-conjugation-invariant $C^2$ function $u_\infty \ge 0$ on $A(\C)$ defining a semipositive metric $\overline{P}_\infty$, having Haar mean at least $b_\infty \Delta_\infty(A, L)$, and vanishing on the Hermitian balls of radius $r_0$ around every point of $\Gamma^{[\le g]}$ in the universal cover. We use this same function $u_\infty$ at every embedding $\sigma \colon K' \hookrightarrow \C$.
+\end{lemma}
+
+\begin{proof}
+With $v_g$ the unit-ball volume in $\R^g$, set $D'_g := (3/2)^{g(g-1)} 4^g / v_g^2$. We first record the Minkowski-reduction inequality $\prod_{i=1}^g y_{ii} \le D'_g \det Y$: let $\nu_1 \le \dots \le \nu_g$ be the successive minima of $\Z^g$ for the $Y$-norm, attained by linearly independent vectors $v^{(1)}, \dots, v^{(g)} \in \Z^g$. For each $i \in \{1, \dots, g\}$, because $v^{(1)}, \dots, v^{(i)}$ are linearly independent, they cannot all lie in $\operatorname{span}(e_1, \dots, e_{i-1})$, so at least one $w \in \{v^{(1)}, \dots, v^{(i)}\}$ has nonzero tail in coordinates $i, \dots, g$ and satisfies $\|w\|_Y \le \nu_i$. Setting $w' := w / \gcd(w_i, \dots, w_g)$ and letting $\tilde{w} \in \Z^g$ be obtained by rounding the first $i-1$ entries of $w'$ to integers, Minkowski minimality yields $\sqrt{y_{ii}} \le \|\tilde{w}\|_Y \le \|w'\|_Y + \frac{1}{2}\sum_{j<i}\sqrt{y_{jj}} \le \nu_i + \frac{1}{2}\sum_{j<i}\sqrt{y_{jj}} \le (3/2)^{i-1}\nu_i$ (by induction on $i$, since $1 + \frac{1}{2}\sum_{j=1}^{i-1}(3/2)^{j-1} = (3/2)^{i-1}$), and Minkowski's second theorem $\prod \nu_i \le 2^g \sqrt{\det Y}/v_g$ gives $\prod y_{ii} \le D'_g \det Y$. Hadamard's inequality on the $(g-1) \times (g-1)$ leading principal minor of $Y$ then gives $(Y^{-1})_{gg} \le D'_g / y_{gg}$.
+
+In the last Betti circle coordinate $b_g \in \R/\Z$, all sums of $i$ points from a single cell ($0 \le i \le g$, counting $\{0\}$ as $i = 0$) lie in $g + 1$ closed arcs of individual lengths at most $1/(2(g+2))$. Their complement in $\R/\Z$ has total length at least $1/2$ and at most $g + 1$ connected components, hence contains an interval of length $2a_0$ with $a_0 := 1/(4(g+1))$. On its middle subinterval $[b_*, b_* + a_0]$, set $\psi(b) := \sin^4(\pi(b - b_*)/a_0)$ and set $\psi := 0$ elsewhere. Then $\psi$ is $C^2$ on $\R/\Z$ with mean $3a_0/8$ and $|\psi''| \le 4\pi^2/a_0^2$. Define
+\[
+u_\infty^0(z) \;:=\; \frac{a_0^2\, y_{gg}}{4\pi D'_g}\, \psi\bigl(b_g(z)\bigr).
+\]
+In Hermitian orthonormal coordinates $z = z_0 + Y^{1/2}\zeta$ on the universal cover, the linear part of $b_g$ is row $g$ of $Y^{-1/2}$ applied to $\operatorname{Im}\zeta$, whose Euclidean norm is $\sqrt{(Y^{-1})_{gg}} \le \sqrt{D'_g / y_{gg}}$. Because the canonical local weight has complex Hessian $(\pi/2)\id$ (norm $\exp(-\pi|\zeta|^2/2)$ in a local holomorphic frame \cite[\S\S2.1--2.2]{Gau19}), the complex Hessian of $u_\infty^0$ has operator norm at most $\frac{a_0^2 y_{gg}}{4\pi D'_g} \cdot \frac{1}{4}\cdot\frac{4\pi^2}{a_0^2}\cdot\frac{D'_g}{y_{gg}} = \pi/4 < \pi/2$, proving semipositivity. Since Haar probability pushes forward to Lebesgue measure on the circle $b_g \in \R/\Z$ and $y_{gg} \ge \Delta_\infty/g$, taking
+\[
+b_\infty \;:=\; \frac{3 a_0^3}{32\pi g D'_g}, \qquad r_0 \;:=\; \frac{a_0}{4}\sqrt{\frac{\sqrt{3}}{2 D'_g}}
+\]
+gives mean $\int u_\infty^0 \ge b_\infty \Delta_\infty$. On any Hermitian ball of radius $r_0$, the displacement in $b_g$ is at most $r_0\sqrt{D'_g/y_{gg}} \le r_0\sqrt{D'_g / (\sqrt{3}/2)} = a_0/4$, strictly inside the $a_0/2$ safety margin on each side of $[b_*, b_* + a_0]$.
+
+Finally, let $u_\infty$ be the average of $u_\infty^0$ and its complex-conjugate pullback. Complex conjugation is an anti-isometry for the polarized complex structure preserving Haar probability, and every point of $\Gamma^{[\le g]} \subset A(\Q)$ is fixed by conjugation; thus $u_\infty$ retains all asserted properties.
+\end{proof}
+
+\subsection{Arithmetic Hilbert--Samuel and the modified lattice}
+\label{subsec:hilbert-samuel}
+
+Divide all arithmetic intersection numbers by $d_{K'}$. Define the dimension-only constants
+\[
+\beta := \frac{\min(b_{\mathrm{mult}}, b_\infty)}{4(g+1)}, \qquad
+r_* := \min\!\left\{r_0,\; \frac{1}{2},\; \sqrt{\frac{\beta y_*}{2\pi}}\right\}, \qquad
+U_g := 1 + \log\!\left(\frac{\sqrt{g}}{r_*}\right),
+\]
+\[
+\lambda_0 := \min\!\left\{\frac{1}{2},\; \frac{1}{16 C_{\mathrm{deg}}(g)},\; \frac{\beta y_*}{2 U_g}\right\}, \qquad
+n := \lfloor \lambda_0 m \rfloor, \qquad
+\Delta_{\mathrm{met}} := \Delta_{\mathrm{mult}}(A) + \Delta_\infty(A, L).
+\]
+In particular, $\Delta_{\mathrm{met}} \ge y_* = \frac{\sqrt{3}}{2} g > 0$.
+
+\begin{lemma}[Existence of an integrally vanishing small section]
+\label{lem:hilbert-samuel}
+For each archimedean cell and every sufficiently large integer $m$, there exists a nonzero section $s' \in H^0(A_{K'}, L^m)$ satisfying
+\begin{equation}
+\label{eq:small-section}
+\begin{cases}
+s' \in T_{m,n} & \text{for all } w \mid p \in B_{\mathrm{pg}}(A/\Q),\\
+\|s'\|_{P,w,\sup} \le 1 & \text{for all other finite places } w \text{ of } K',\\
+\|s'\|_{P,\sigma,\sup} \le \exp(-m\beta\,\Delta_{\mathrm{met}}) & \text{for all embeddings } \sigma \colon K' \hookrightarrow \C,
+\end{cases}
+\end{equation}
+where all sup norms are analytic sup norms.
+\end{lemma}
+
+\begin{proof}
+The canonical top self-intersection $\overline{L}^{g+1}$ vanishes (pulling back by $[2]$ multiplies it by both $4^{g+1}$ and $4^g$). Both $\overline{P}$ and $\overline{L}$ are continuous semipositive adelic line bundles. By multilinearity and the local intersection formula with a metrized trivial bundle,
+\begin{equation}
+\label{eq:P-top-int}
+\begin{aligned}
+\overline{P}^{g+1}
+  &= \sum_{i=0}^g (\overline{P} - \overline{L})\cdot \overline{P}^i \cdot \overline{L}^{g-i}
+   = \frac{1}{d_{K'}}\sum_w \sum_{i=0}^g \int u_w\, c_1(\overline{P})_w^i c_1(\overline{L})_w^{g-i}\\
+  &\ge \frac{\deg_L A}{d_{K'}}\sum_w \int u_w\, d\mu_w
+   \ge 4(g+1)\beta\, (\deg_L A)\,\Delta_{\mathrm{met}},
+\end{aligned}
+\end{equation}
+where every mixed measure $c_1(\overline{P})_w^i c_1(\overline{L})_w^{g-i}$ is nonnegative so dropping $i \ge 1$ avoids all signed higher-derivative bounds, and the archimedean term contributes $\int u_\infty \ge b_\infty\Delta_\infty$ once after dividing by $d_{K'}$ since every embedding uses the same $u_\infty$.
+
+Let $\Lambda_m \subset H^0(A_{K'}, L^m)$ be the intersection of the finite sup-norm unit balls of $m\overline{P}$, and let $\calB_m$ be the product of the archimedean sup-norm unit balls in $H^0(A_{K'}, L^m) \otimes_\Q \R \cong \R^{d_{K'} R_m}$. By the arithmetic $\chi$-volume Hilbert--Samuel theorem \cite[Theorem-Definition~3.2.1, (3.5), and Theorem~4.5.1]{CM24} (applicable to the geometrically integral projective variety $A_{K'}$, ample $L$, and continuous semipositive adelic metric $\overline{P}$),
+\begin{equation}
+\label{eq:hs-chi}
+\log\frac{\vol \calB_m}{\covol \Lambda_m}
+\;=\; d_{K'}\,\frac{m^{g+1}}{(g+1)!}\,\overline{P}^{g+1} + o_{A, L, K'}(m R_m) \qquad (m \to \infty),
+\end{equation}
+where little-oh is taken with $(A, L, K')$ and the cell fixed. To match normalizations between determinant norms in \cite{CM24} and sup-ball volumes: at a finite place $w$, the sup norm lies between the unit-ball lattice norm and $N_w^{-1}$ times it (costing at most $R_m\log N_w$), and outside a fixed finite set of places of good reduction the model sup norm already takes values in the value group; at infinity, John's theorem replaces each complex symmetric unit ball by a Hermitian ellipsoid of distortion at most $\sqrt{2 R_m}$, changing log volumes by $O_g(d_{K'} R_m \log(2 R_m))$; and passing from adelic degrees to Euclidean covolumes (including the unit-ball Stirling term at each archimedean place) contributes $-\frac{1}{2}R_m\log|\Disc(K'/\Q)| + O(d_{K'} R_m \log(2 R_m))$. All three discrepancies are $o(m R_m)$ for fixed $A, L, K'$, requiring no uniform discriminant bound.
+
+Combining \eqref{eq:P-top-int}, \eqref{eq:hs-chi}, and $R_m = m^g\deg_L A / g!$ yields
+\[
+\log\frac{\vol \calB_m}{\covol \Lambda_m} \;\ge\; 4 d_{K'} m R_m \beta \Delta_{\mathrm{met}} + o(m R_m).
+\]
+Now replace $E_m$ locally by $T_{m,n}$ at every place $w \mid p \in B_{\mathrm{pg}}(A/\Q)$ (comparing both lattices to their intersection shows local volume ratios multiply). By \eqref{eq:pg-vol-gain}, this increases $\log(\vol \calB_m / \covol \Lambda_m)$ by at least $d_{K'} m R_m (\lambda_0/4)\Delta_{\mathrm{pg}} \ge 0$. Shrinking all archimedean radii by $\exp(-m\beta\Delta_{\mathrm{met}})$ reduces the log ratio by $d_{K'} m R_m \beta\Delta_{\mathrm{met}}$, leaving at least $3 d_{K'} m R_m \beta\Delta_{\mathrm{met}} + o(m R_m)$, which exceeds $d_{K'} R_m \log 2$ for all sufficiently large $m$. Minkowski's convex body theorem then yields a nonzero section $s'$ satisfying \eqref{eq:small-section}.
+\end{proof}
+
+\subsection{Norm descent and local jet evaluation}
+\label{subsec:norm-eval}
+
+Take $s' \in H^0(A_{K'}, L^m) \setminus \{0\}$ from Lemma~\ref{lem:hilbert-samuel} and form the Galois norm
+\[
+s \;:=\; \prod_{\gamma \in \Gal(K'/\Q)} \gamma(s') \;\in\; H^0(A, L^{m d_{K'}}) \setminus \{0\},
+\]
+which descends to $\Q$ by Galois invariance and is nonzero by geometric integrality. Set $T := \lfloor g m d_{K'} / N \rfloor + 1$ and $\Gamma_0 := \Gamma \cup \{0\}$. If $s$ vanished to order at least $g T$ at every point of $\Gamma^{[\le g]} = \{x_1 + \dots + x_g : x_i \in \Gamma_0\}$, then Nakamaye's multiplicity estimate \cite{Nak07} in the precise abelian-variety form of \cite[proof of Proposition~6.7, p.~733]{GR25} would produce a proper geometric abelian subvariety $A' \subsetneq A$ of codimension $t := g - \dim A' \ge 1$ satisfying
+\[
+T^t \,\#\frac{\Gamma_0 + A'}{A'}\,\deg_L A' \;\le\; (m d_{K'})^t \deg_L A.
+\]
+Using $\#((\Gamma_0 + A')/A') \ge \#((\Gamma + A')/A')$, Riemann--Roch ($\deg_L A' = (g-t)!\,h^0(A', L|_{A'})$), and the definition \eqref{eq:N-def} of $N$ (which equals the geometric minimum by \cite[Lemma~6.1]{GR25}), this would imply $(T N / (m d_{K'}))^t \le g!/(g-t)! \le g^t$, contradicting $T > g m d_{K'} / N$.
+
+Hence there exists a \emph{rational} point $x \in \Gamma^{[\le g]} \subset A(\Q)$ with $\ord_x s < g T$. Because $x$ is $\Q$-rational, every Galois conjugate $\gamma(s')$ has the same vanishing order at $x$, and vanishing orders add in the regular local ring $\calO_{A_{K'}, x}$ (whose associated graded ring is a polynomial ring). Thus
+\[
+\ell \;:=\; \ord_x s' \;=\; \frac{\ord_x s}{d_{K'}} \;<\; \frac{g^2 m}{N} + \frac{g}{d_{K'}}.
+\]
+When $N > N_{\mathrm{thresh}} = 8g^2/\lambda_0$, we have $\ell / m < \lambda_0 / 4$ (in fact $\ell < \lambda_0 m / 8 + g/d_{K'}$) for all sufficiently large $m$. We evaluate the nonzero leading jet $\operatorname{jet}_\ell s'(x)$ in $\Sym^\ell((\Lie A_{K'})^\vee) \otimes x^* L^m$ (using translation by $x$ to identify cotangents, as in \cite[\S2.2]{Gau19}) at every place of $K'$:
+
+\begin{itemize}
+\item \emph{Potentially good places $w \mid p \in B_{\mathrm{pg}}(A/\Q)$:} By Lemma~\ref{lem:index-jet} \eqref{eq:pg-jet}, since $n \ge \lambda_0 m - 1$ and $\ell < \lambda_0 m / 8 + g/d_{K'}$, for all sufficiently large $m$ we have
+\[
+-\log\|\operatorname{jet}_\ell s'(x)\|_w \;\ge\; (\lceil n/2 \rceil - \ell)\log N_w \;\ge\; \frac{\lambda_0}{4}\, m \log N_w.
+\]
+\item \emph{All other finite places $w$ of $K'$ (including $B_{\mathrm{mult}}$ and $S_G$):} We prove $\|\operatorname{jet}_\ell s'(x)\|_w \le 1$. Let $\calN$ be the full N\'eron model of $A_{K'_w}$ over $\calO_{K'_w}$, and let $a \ge 1$ kill the geometric component group $\Phi_w$. By \cite[Lemma~2.1]{dJS22}, $L^{2a}$ admits a unique rigidified cubical extension $\calM$ to $\calN$. On sections over any finite unramified extension $F/K'_w$, the fiber metric from $\calM$ equals the canonical metric of $L^{2a}$ \cite[Proposition~10.1]{dJS22} (passing to $\widehat{(K'_w)^{\mathrm{unr}}}$ preserves N\'eron models, uniformizers, and cubical extensions; equivalently, $[2]^*\calM \cong \calM^4$ forces the bounded log-ratio of the two metrics on the compact group $A(F)$ to vanish identically).
+
+By \eqref{eq:small-section} and Lemma~\ref{lem:finite-pert} (with $u_w = 0$ outside $B_{\mathrm{mult}}$), every point $y$ over any finite unramified extension $F/K'_w$ satisfies $\|s'(y)\|_{L,w} = \|s'(y)\|_{P,w} \le 1$ (with respect to the unique extension of $|\cdot|_w$ from $K'_w$ to $F$). Hence $(s')^{2a}$ is integral in $\calM^m$ along every component of the special fiber of $\calN$: if its vertical order along some component were negative, picking a smooth point of that component away from the closure of horizontal zeros over a finite residue extension and lifting smoothly to an unramified extension would yield norm $> 1$, impossible. Having no horizontal poles, regularity of $\calN$ forces $(s')^{2a} \in H^0(\calN, \calM^m)$. In smooth local parameters centered at the integral section of $x$, its jet of degree $2a\ell$ is integral and equals the $2a$-th power of $\operatorname{jet}_\ell s'(x)$. Because the symmetric quotient lattice is spanned by the distinct monomials in a cotangent basis (with no factorials), its norm is the Gauss norm, which is multiplicative on homogeneous polynomials. Writing $\operatorname{jet}_\ell s'(x) = P_\ell \otimes e^{\otimes m}$ for any nonzero $e \in x^* L$, agreement of fiber metrics gives $(\|P_\ell\|_{\mathrm{Gauss}} \|e\|_{L,w}^m)^{2a} = \|\operatorname{jet}_{2a\ell}((s')^{2a})(x)\|_{\calM^m,w} \le 1$, proving $\|\operatorname{jet}_\ell s'(x)\|_w \le 1$.
+\item \emph{Archimedean embeddings $\sigma \colon K' \hookrightarrow \C$:} Choose Hermitian orthonormal coordinates $\zeta$ centered at a lift of $x$ on the universal cover and a local holomorphic frame in which $s'$ is represented by a holomorphic function $\vartheta(\zeta)$ with canonical norm $|\vartheta(\zeta)|\exp(-\pi m |\zeta|^2/2)$ (obtained from the standard theta frame by removing the constant and linear terms of the translated weight). On the closed polydisc of coordinate radii $r_*/\sqrt{g}$, every point lies in the Euclidean ball of radius $r_* \le r_0$, where $u_\infty = 0$ by Lemma~\ref{lem:inf-pert}. Hence \eqref{eq:small-section} yields
+\[
+|\vartheta(\zeta)| \;\le\; \exp\bigl(-m\beta\,\Delta_{\mathrm{met}} + \tfrac{\pi}{2} m r_*^2\bigr).
+\]
+By Cauchy's coefficient inequality, every homogeneous Taylor coefficient of degree $\ell$ is bounded by the right-hand side times $(\sqrt{g}/r_*)^\ell$. Each monomial in the quotient symmetric power has norm at most $1$ and there are at most $(\ell + 1)^g$ monomials, so
+\[
+\log\|\operatorname{jet}_\ell s'(x)\|_\sigma \;\le\; -m\beta\,\Delta_{\mathrm{met}} + \frac{\pi}{2} m r_*^2 + \ell U_g + g\log(\ell + 1) \;\le\; -\frac{1}{2} m\beta\,\Delta_{\mathrm{met}}
+\]
+for all sufficiently large $m$ (valid for $\ell = 0$ as well): by our choices of $r_*$ and $\lambda_0$ and $\Delta_{\mathrm{met}} \ge y_*$, the three error terms are at most $\frac{1}{4}m\beta y_*$, $\frac{1}{8}m\beta y_*$, and eventually $\frac{1}{8}m\beta y_*$. Since $x$ is $\Q$-rational and $u_\infty$ is shared across all embeddings, this bound holds for every $\sigma \colon K' \hookrightarrow \C$.
+\end{itemize}
+
+Summing over all places of $K'$ and dividing by $d_{K'}$ proves \eqref{eq:master-jet} with $\alpha_{\mathrm{mult}} := \alpha_\infty := \beta/2$ and $\alpha_{\mathrm{pg}} := \lambda_0/4$. (Notice that the contribution of $\Delta_{\mathrm{mult}}$ is harvested via the archimedean radius in Lemma~\ref{lem:hilbert-samuel}; it is never double-counted at finite places.)
+
+\subsection{Comparison of slopes and completion of Proposition~\ref{prop:master-eval}}
+\label{subsec:slope-comp}
+
+Fix a nonzero $K'$-rational vector $e \in x^* L^m$ and write the nonzero leading jet as $j := \operatorname{jet}_\ell s'(x) = u \otimes e$ with $0 \neq u \in \Sym^\ell(\calE)$, where $\calE := (\Lie A_{K'})^\vee$ carries the dual N\'eron/Hermitian metrics of \S\ref{subsec:jets-statement}. By the product formula for the canonical metric on $x^* L^m$, we have $-d_{K'}^{-1}\sum_w \log\|e\|_w = m\hhat_L(x)$. Bounding the Arakelov degree of the line $K' u \subset \Sym^\ell \calE$ by the maximal slope $\widehat{\mu}_{\max}(\Sym^\ell \calE)$ gives
+\begin{equation}
+\label{eq:slope-upper}
+\begin{aligned}
+-\frac{1}{d_{K'}}\sum_w \log\|j\|_w
+  &\le m\hhat_L(x) + \widehat{\mu}_{\max}(\Sym^\ell \calE)\\
+  &\le m\hhat_L(x) + \ell\bigl(\widehat{\mu}_{\max}(\calE) + 2g\log g\bigr)\\
+  &\le m\hhat_L(x) + \ell\, C_{\mathrm{cot}}(g)(H + \log h).
+\end{aligned}
+\end{equation}
+Here the second inequality is Gaudron's symmetric-power slope theorem \cite[Theorem~7.1(2)]{Gau08} for a Hermitian adelic vector bundle $\calE$ of rank $g$ over a number field with $\Sym^\ell(\calE)$ endowed with the quotient metric from $\calE^{\otimes\ell}$ (giving $0 \le \widehat{\mu}_{\max}(\Sym^\ell\calE) - \ell\widehat{\mu}_{\max}(\calE) \le 2\ell g\log g$), and the third is Gaudron's cotangent slope bound \cite[Proposition~4.6, pp.~446--447]{Gau19} over the semistable field $K'$ (for the same dual N\'eron/Hermitian metric on $\calE$):
+\[
+\widehat{\mu}_{\max}(\calE) \;\le\; (0.6g + 1) h_F(A) + \tfrac{1}{2}(g/2 + 1)\log h + g^2\log(15.2g),
+\]
+where $h_F(A) = \hFal(A) - \frac{g}{2}\log\pi \le H$ and $\frac{1}{2}(g/2 + 1) < C_{\mathrm{cot}}(g) := 0.6g + 1 + g^2\log(15.2g) + 2g\log g$.
+
+Finally, put $c_{\mathrm{sm}} := \alpha/(2g^2)$ and $C_{\mathrm{eval}} := 2g^2 C_{\mathrm{cot}}(g)/\alpha$. Under the small-height assumption $\max_\Gamma \hhat_L \le c_{\mathrm{sm}}\Delta_{\mathrm{tot}}$, Cauchy--Schwarz for the quadratic form $\hhat_L$ gives $\hhat_L(x) \le g^2 \max_\Gamma \hhat_L \le \frac{1}{2}\alpha\Delta_{\mathrm{tot}}$ for every $x \in \Gamma^{[\le g]}$. If $N > N_{\mathrm{thresh}}$, combining \eqref{eq:master-jet} and \eqref{eq:slope-upper}, dividing by $m$, and letting $m \to \infty$ (with $A, L, K', \Gamma$ fixed) gives
+\[
+\frac{1}{2}\alpha\,\Delta_{\mathrm{tot}}(A, L) \;\le\; \frac{g^2}{N}\, C_{\mathrm{cot}}(g)(H + \log h),
+\]
+establishing \eqref{eq:master-N-bound} and completing the proof of Proposition~\ref{prop:master-eval}. \hfill$\square$
+
+
+\section{Universal linear slope floor and higher-dimensional Merel}
+\label{sec:merel}
+
+Throughout this section we work in the setup of Section~\ref{sec:prelim} and assume Hypothesis~(S) of \eqref{eq:szpiro-Q} up to the needed dimension. Every constant named below depends solely on the indicated dimension or degree parameters and is given by an explicit recursive formula in terms of $(C_1^{\Q}, C_2)$ and the explicit constants of Section~\ref{sec:jets} and \cite{GR14b}.
+
+\subsection{The three-case universal linear slope floor}
+\label{subsec:slope-floor}
+
+For any $g$-dimensional abelian variety $A/\Q$, define the bad-prime log sums outside $S_G$ by
+\[
+S_{\mathrm{mult}}(A) \;:=\; \sum_{p \in B_{\mathrm{mult}}(A/\Q)} \log p,
+\qquad
+S_{\mathrm{pg}}(A) \;:=\; \sum_{p \in B_{\mathrm{pg}}(A/\Q)} \log p.
+\]
+Under Hypothesis~\textup{(S$_g$)} \eqref{eq:szpiro-Q}, absorbing the fixed finite set $S_G$ into the constant $\widetilde{C}_2(g) := C_2(g) + C_1^{\Q}(g)\sum_{p \in S_G \setminus \{\infty\}} \log p$ yields
+\begin{equation}
+\label{eq:szpiro-S}
+\hFal(A) \;\le\; C_1^{\Q}(g)\bigl(S_{\mathrm{mult}}(A) + S_{\mathrm{pg}}(A)\bigr) + \widetilde{C}_2(g).
+\end{equation}
+We first record exact local lower bounds on each summand of $\Delta_{\mathrm{tot}}(A, L) = \Delta_{\mathrm{mult}}(A) + \Delta_{\mathrm{pg}}(A) + \Delta_\infty(A, L)$ from \eqref{eq:delta-defs}.
+
+\begin{lemma}[Exact local lower bounds on $\Delta_{\mathrm{mult}}$, $\Delta_{\mathrm{pg}}$, and $\Delta_\infty$]
+\label{lem:local-floors}
+For every $g$-dimensional abelian variety $A/\Q$ and every symmetric ample line bundle $L$ on $A/\Q$, setting $H := \max\{\hFal(A), 1\}$ and $C_3(g) := 96 + 96g\log(\pi\sqrt{2})$, we have:
+\begin{enumerate}
+\item \emph{(Multiplicative Cauchy--Schwarz via de Jong--Shokrieh)}
+\begin{equation}
+\label{eq:floor-mult}
+\Delta_{\mathrm{mult}}(A) \;\ge\; \frac{S_{\mathrm{mult}}(A)^2}{D_G^2\, C_3(g)\, H}.
+\end{equation}
+\item \emph{(Tame potentially good floor)}
+\begin{equation}
+\label{eq:floor-pg}
+\Delta_{\mathrm{pg}}(A) \;=\; \sum_{p \in B_{\mathrm{pg}}(A/\Q)} \frac{\log p}{e_p} \;\ge\; \frac{S_{\mathrm{pg}}(A)}{D_G}.
+\end{equation}
+\item \emph{(Archimedean Siegel-reduction floor)}
+\begin{equation}
+\label{eq:floor-inf}
+\Delta_\infty(A, L) \;\ge\; \frac{\sqrt{3}}{2}\, g.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For each $p \in B_{\mathrm{mult}}(A/\Q)$, every place $w \mid p$ of $K' = \Q(Z(A)[n_G])$ has the same ramification index $e_p \le d_{K'} \le D_G$, residue degree $f_p$, toric rank $r_p \in \{1, \dots, g\}$, and geometric component-group order $\#\Phi_p$, with $\sum_{w \mid p} e_p f_p = d_{K'}$. Thus
+\[
+\frac{1}{d_{K'}}\sum_{w \mid p \in B_{\mathrm{mult}}} \log N_w \;=\; \sum_{p \in B_{\mathrm{mult}}} \frac{\log p}{e_p} \;\ge\; \frac{S_{\mathrm{mult}}(A)}{D_G}.
+\]
+Applying Cauchy--Schwarz over $\{w \in M_{K'}^0 : w \mid p \in B_{\mathrm{mult}}(A/\Q)\}$ to $a_w = (\#\Phi_w)^{1/(2r_w)}\sqrt{\log N_w}$ and $b_w = (\#\Phi_w)^{-1/(2r_w)}\sqrt{\log N_w}$ yields
+\[
+\left(\frac{1}{d_{K'}}\sum_{w \mid p \in B_{\mathrm{mult}}} (\#\Phi_w)^{1/r_w}\log N_w\right)\cdot \Delta_{\mathrm{mult}}(A)
+\;\ge\; \left(\frac{1}{d_{K'}}\sum_{w \mid p \in B_{\mathrm{mult}}} \log N_w\right)^2
+\;\ge\; \frac{S_{\mathrm{mult}}(A)^2}{D_G^2}.
+\]
+Because $A_{K'}$ is semistable everywhere over $K'$, the first factor on the left is at most the full non-archimedean boundary height $h_{\partial,\mathrm{fin}}(A_{K'})$. By \eqref{eq:djs-boundary} (proved from \cite[Theorems~A and~B]{dJS22} in \S\ref{subsec:heights}),
+\[
+h_{\partial,\mathrm{fin}}(A_{K'}) \;\le\; 96\,\hFal(A) + 96g\log(\pi\sqrt{2}) \;\le\; C_3(g)\, H,
+\]
+which remains valid when $\hFal(A) < 0$ since $96 > 0$ and $H \ge 1$. Dividing by $C_3(g)\, H > 0$ gives \eqref{eq:floor-mult}.
+
+(2) Since $e_p \le d_{K'} \le D_G$ for every $p \in B_{\mathrm{pg}}(A/\Q)$, \eqref{eq:floor-pg} is immediate from \eqref{eq:delta-defs}.
+
+(3) This was already verified in \S\ref{subsec:jets-statement}: Siegel reduction of $\tau = X + iY$ implies $y_{gg} \ge \dots \ge y_{11} \ge \sqrt{3}/2$, hence $\Delta_\infty(A, L) = \Tr(Y) \ge \frac{\sqrt{3}}{2} g$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  every node/.style={inner sep=1.8pt},
+  exclfill/.style={fill=red!20},
+  exclpat/.style={pattern=north west lines, pattern color=red!48!black!24},
+  case2fill/.style={fill=green!48!teal!22},
+  case3fill/.style={fill=blue!32!teal!18},
+  bothfill/.style={fill=green!42!teal!30},
+  bothhatch/.style={pattern=north east lines, pattern color=blue!40!teal!40},
+  case1fill/.style={fill=green!38!lime!20},
+  callout/.style={draw=black!55, fill=white, fill opacity=1, text opacity=1, rounded corners=2pt, inner sep=2.2pt, align=center, line width=0.45pt}
+]
+
+\node[font=\small\bfseries, anchor=south] at (7.35, 5.76)
+  {Three-Case Universal Linear Slope Floor: $\Delta_{\mathrm{tot}}(A, L) \ge c_*(g)\max\{h_{\mathrm{Fal}}(A), 1\}$};
+\node[font=\fontsize{6.5}{7.6}\selectfont, text=black!72, anchor=south] at (7.35, 5.40)
+  {Normalized bad-prime quadrant $(x, y) = (S_{\mathrm{mult}}/H,\, S_{\mathrm{pg}}/H)$ for $H > H_0(g)$ (left) and universal floor handoff across all $H \ge 1$ (right)};
+
+\begin{scope}[shift={(0.90, 0.72)}]
+  \node[font=\scriptsize\bfseries, anchor=south] at (2.88, 4.34)
+    {(a) Large-height regime $H = h_{\mathrm{Fal}}(A) > H_0(g)$};
+
+  \fill[case2fill] (0, 1.60) rectangle (1.60, 4.15);
+  \fill[case3fill] (1.60, 0) rectangle (5.75, 1.60);
+  \fill[bothfill]  (1.60, 1.60) rectangle (5.75, 4.15);
+  \fill[bothhatch] (1.60, 1.60) rectangle (5.75, 4.15);
+
+  \fill[exclfill] (0, 0) -- (3.20, 0) -- (0, 3.20) -- cycle;
+  \fill[exclpat]  (0, 0) -- (3.20, 0) -- (0, 3.20) -- cycle;
+  \draw[red!72!black, line width=1.20pt] (3.20, 0) -- (0, 3.20);
+
+  \draw[green!42!black, dashed, line width=0.80pt] (1.60, 1.60) -- (5.75, 1.60);
+  \draw[blue!48!black, dashed, line width=0.80pt] (1.60, 1.60) -- (1.60, 4.15);
+  \draw[gray!55, densely dotted, line width=0.55pt] (0, 1.60) -- (1.60, 1.60);
+  \draw[gray!55, densely dotted, line width=0.55pt] (1.60, 0) -- (1.60, 1.60);
+  \fill[black] (1.60, 1.60) circle (2.2pt);
+  \draw[white, line width=0.5pt] (1.60, 1.60) circle (2.2pt);
+
+  \node[font=\fontsize{5.1}{6.2}\selectfont, text=red!68!black, align=center, fill=red!18, fill opacity=0.92, text opacity=1, inner sep=1.6pt, rounded corners=1.5pt] at (1.00, 0.78)
+    {\textbf{EXCLUDED}\\ by Hyp.~(S$_g$):\\ $x + y \le \tfrac{1}{2 C_1^{\mathbb{Q}}}$};
+
+  \node[callout, draw=green!45!black, font=\fontsize{4.7}{5.7}\selectfont, inner sep=1.8pt] at (2.40, 3.44)
+    {\textbf{\color{green!35!black}Case 2} ($y \ge (4C_1^{\mathbb{Q}})^{-1}$):\\
+     $\mathcal{I}^n$ jet engine on $B_{\mathrm{pg}}$\\
+     $\Delta_{\mathrm{pg}}/H \ge (4 D_G C_1^{\mathbb{Q}})^{-1}$};
+
+  \node[callout, draw=blue!50!black, font=\fontsize{4.7}{5.7}\selectfont, inner sep=1.8pt] at (4.36, 0.92)
+    {\textbf{\color{blue!45!black}Case 3} ($x \ge (4C_1^{\mathbb{Q}})^{-1}$):\\
+     de Jong--Shokrieh + C--S\\
+     $\Delta_{\mathrm{mult}}/H \ge x^2/(D_G^2 C_3(g))$};
+
+  \node[callout, draw=teal!65!black, font=\fontsize{4.9}{5.9}\selectfont, inner sep=1.9pt] at (4.54, 2.38)
+    {\textbf{\color{teal!60!black}Cases 2 \& 3}\\ both active};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.92, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 4.30);
+  \draw (1.60, 0) -- (1.60, -0.09) node[below, font=\fontsize{5.6}{6.6}\selectfont] {$\tfrac{1}{4C_1^{\mathbb{Q}}}$};
+  \draw (3.20, 0) -- (3.20, -0.09) node[below, font=\fontsize{5.6}{6.6}\selectfont] {$\tfrac{1}{2C_1^{\mathbb{Q}}}$};
+  \draw (0, 1.60) -- (-0.09, 1.60) node[left, font=\fontsize{5.6}{6.6}\selectfont] {$\tfrac{1}{4C_1^{\mathbb{Q}}}$};
+  \draw (0, 3.20) -- (-0.09, 3.20) node[left, font=\fontsize{5.6}{6.6}\selectfont] {$\tfrac{1}{2C_1^{\mathbb{Q}}}$};
+  \node[anchor=north, font=\scriptsize] at (2.88, -0.48) {$x = S_{\mathrm{mult}}(A)/H$};
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.64, 2.12) {$y = S_{\mathrm{pg}}(A)/H$};
+\end{scope}
+
+\begin{scope}[shift={(8.55, 0.72)}]
+  \node[font=\scriptsize\bfseries, anchor=south] at (2.85, 4.34)
+    {(b) All-regime floor handoff across $H \ge 1$};
+
+  \fill[case1fill] (0.45, 0) rectangle (2.95, 4.10);
+  \fill[green!45!teal!12] (2.95, 0) rectangle (5.65, 4.10);
+  \draw[black!55, dashed, line width=0.75pt] (2.95, 0) -- (2.95, 4.10);
+
+  \draw[green!42!black, line width=1.25pt] (0.45, 2.25) -- (2.95, 2.25);
+  \draw[green!42!black!55, densely dashed, line width=0.75pt] (2.95, 2.25) -- (5.65, 2.25);
+  \draw[green!42!black, line width=1.10pt, densely dotted] (0, 0) -- (2.95, 2.25);
+
+  \draw[blue!52!black, line width=1.20pt] (2.95, 1.770) -- (5.65, 3.390);
+  \draw[red!70!black, line width=1.20pt, dashed] (0.45, 0.270) -- (5.65, 3.390);
+
+  \fill[green!42!black] (2.95, 2.25) circle (2.1pt);
+  \fill[blue!52!black]  (2.95, 1.770) circle (2.1pt);
+
+  \node[callout, draw=green!45!black, font=\fontsize{4.5}{5.5}\selectfont, inner sep=1.8pt] at (1.70, 3.34)
+    {\textbf{\color{green!35!black}Case 1} ($1 \le H \le H_0$):\\
+     $\Delta_\infty \ge \tfrac{\sqrt{3}}{2} g$\\
+     $\implies \Delta_{\mathrm{tot}} \ge \tfrac{\sqrt{3}\,g}{2 H_0}\, H$};
+
+  \node[callout, draw=blue!50!black, font=\fontsize{4.5}{5.5}\selectfont, inner sep=1.8pt] at (4.30, 3.68)
+    {\textbf{\color{blue!45!black}Cases 2 \& 3} ($H > H_0$):\\
+     non-arch.\ floor $\ge c_*(g)\, H$};
+
+  \node[font=\fontsize{4.5}{5.4}\selectfont, text=black!80, align=center] at (1.96, 0.36)
+    {wild-$S_G$-only \&\\ small/neg.\ $h_{\mathrm{Fal}}$};
+
+  \node[font=\fontsize{5.0}{6.0}\selectfont, text=red!70!black, rotate=30.96, anchor=north west, inner sep=1.0pt] at (3.12, 1.66)
+    {\textbf{Universal floor $c_*(g)\, H$}};
+
+  \draw[->, line width=0.75pt] (0, 0) -- (5.82, 0);
+  \draw[->, line width=0.75pt] (0, 0) -- (0, 4.30);
+  \draw (0.45, 0) -- (0.45, -0.09) node[below, font=\fontsize{5.8}{6.8}\selectfont] {$1$};
+  \draw (2.95, 0) -- (2.95, -0.09) node[below, font=\fontsize{5.8}{6.8}\selectfont] {$H_0(g)$};
+  \draw (0, 2.25) -- (-0.09, 2.25) node[left, font=\fontsize{5.6}{6.6}\selectfont] {$\tfrac{\sqrt{3}}{2}g$};
+  \node[anchor=north, font=\scriptsize] at (2.85, -0.48) {$H = \max\{h_{\mathrm{Fal}}(A), 1\}$};
+  \node[rotate=90, anchor=south, font=\scriptsize] at (-0.76, 2.12) {Total slope $\Delta_{\mathrm{tot}}(A, L)$};
+\end{scope}
+\end{tikzpicture}
+\caption{Geometric mechanism of the three-case universal linear slope floor (Proposition~\ref{prop:slope-floor}; notation from \S\ref{subsec:prime-partition} and \S\ref{subsec:slope-floor}: bad-prime log sums $S_{\mathrm{mult}}, S_{\mathrm{pg}}$ over $B_{\mathrm{mult}}, B_{\mathrm{pg}} = \Bad(A/\Q) \setminus S_G$, level degree $D_G$, boundary constant $C_3(g)$, and shifted additive term $\widetilde{C}_2(g)$). (a) For $H > H_0(g) = \max\{2\widetilde{C}_2(g), 1\}$, \eqref{eq:szpiro-S} excludes the red corner triangle $x + y \le (2 C_1^{\Q}(g))^{-1}$, forcing every large-height abelian variety into Case~2 (linear floor from the $\calI^n$ jet engine on $B_{\mathrm{pg}}$) or Case~3 (quadratic-over-linear floor from de Jong--Shokrieh and Cauchy--Schwarz on $B_{\mathrm{mult}}$). (b) Across all $H \ge 1$, the archimedean Siegel-reduction floor $\Delta_\infty \ge \frac{\sqrt{3}}{2}g$ (Case~1, covering varieties whose bad reduction lies solely in $S_G$) hands off at $H_0(g)$ to Cases~2 and~3, giving the universal linear floor $\Delta_{\mathrm{tot}}(A, L) \ge c_*(g) H$.}
+\label{fig:slope-floor}
+\end{figure}
+
+\begin{proposition}[Three-case universal linear slope floor]
+\label{prop:slope-floor}
+Assume Hypothesis~\textup{(S$_g$)}. Set $H_0(g) := \max\{2 \widetilde{C}_2(g), 1\}$ and
+\begin{equation}
+\label{eq:c-star}
+c_*(g) \;:=\; \min\!\left\{\frac{\sqrt{3}\, g}{2\, H_0(g)},\;\; \frac{1}{4 D_G C_1^{\Q}(g)},\;\; \frac{1}{16 D_G^2 C_1^{\Q}(g)^2 \bigl(96 + 96g\log(\pi\sqrt{2})\bigr)}\right\} \;>\; 0.
+\end{equation}
+Then for every $g$-dimensional abelian variety $A/\Q$ (of arbitrary reduction) and every symmetric ample line bundle $L$ on $A/\Q$,
+\begin{equation}
+\label{eq:slope-floor}
+\Delta_{\mathrm{tot}}(A, L) \;\ge\; c_*(g)\cdot \max\bigl\{\hFal(A),\, 1\bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $H := \max\{\hFal(A), 1\} \ge 1$. We split into three exhaustive cases (Figure~\ref{fig:slope-floor}):
+\begin{itemize}
+\item \emph{Case~1 ($H \le H_0(g)$, bounded height / wild-$S_G$ regime):} By Lemma~\ref{lem:local-floors}(3),
+\[
+\Delta_{\mathrm{tot}}(A, L) \;\ge\; \Delta_\infty(A, L) \;\ge\; \frac{\sqrt{3}}{2}\, g \;\ge\; \frac{\sqrt{3}\, g}{2 H_0(g)}\, H \;\ge\; c_*(g)\, H.
+\]
+\item \emph{Cases~2 and~3 ($H > H_0(g) = \max\{2 \widetilde{C}_2(g), 1\}$, large-height regime):} Here $H = \hFal(A) > 2 \widetilde{C}_2(g)$, so $\widetilde{C}_2(g) < \frac{1}{2}H$. Substituting into \eqref{eq:szpiro-S} yields
+\[
+S_{\mathrm{mult}}(A) + S_{\mathrm{pg}}(A) \;\ge\; \frac{H - \widetilde{C}_2(g)}{C_1^{\Q}(g)} \;>\; \frac{H}{2 C_1^{\Q}(g)}.
+\]
+Hence at least one of $S_{\mathrm{pg}}(A)$ or $S_{\mathrm{mult}}(A)$ is at least $\frac{H}{4 C_1^{\Q}(g)}$:
+\begin{itemize}
+\item \emph{Case~2 ($S_{\mathrm{pg}}(A) \ge \frac{H}{4 C_1^{\Q}(g)}$):} By Lemma~\ref{lem:local-floors}(2),
+\[
+\Delta_{\mathrm{tot}}(A, L) \;\ge\; \Delta_{\mathrm{pg}}(A) \;\ge\; \frac{S_{\mathrm{pg}}(A)}{D_G} \;\ge\; \frac{H}{4 D_G C_1^{\Q}(g)} \;\ge\; c_*(g)\, H.
+\]
+\item \emph{Case~3 ($S_{\mathrm{mult}}(A) \ge \frac{H}{4 C_1^{\Q}(g)}$):} By Lemma~\ref{lem:local-floors}(1) \eqref{eq:floor-mult},
+\[
+\Delta_{\mathrm{tot}}(A, L) \;\ge\; \Delta_{\mathrm{mult}}(A) \;\ge\; \frac{S_{\mathrm{mult}}(A)^2}{D_G^2 C_3(g) H} \;\ge\; \frac{H}{16 D_G^2 C_1^{\Q}(g)^2 C_3(g)} \;\ge\; c_*(g)\, H.
+\]
+\end{itemize}
+\end{itemize}
+In all three cases, \eqref{eq:slope-floor} holds.
+\end{proof}
+
+\begin{corollary}[Universal slope-ratio bound for minimal polarizations over $\Q$]
+\label{cor:min-pol-ratio}
+Assume Hypothesis~\textup{(S$_g$)}. For every $g$-dimensional abelian variety $A/\Q$, let $M_A$ be a symmetric ample line bundle on $A$ defined over $\Q$ of minimal degree (minimizing $h^0(A, L)$ over all $\Q$-rational symmetric ample line bundles $L$ on $A$). Setting
+\begin{equation}
+\label{eq:Xi-def}
+C_{\mathrm{pol}}(g) \;:=\; 2^{10} g^3\bigl(64 g^2 \log(14g) + 2\bigr), \qquad \Xi(g) \;:=\; \frac{1 + C_{\mathrm{pol}}(g)}{c_*(g)},
+\end{equation}
+we have
+\begin{equation}
+\label{eq:min-pol-ratio}
+\frac{\max\{\hFal(A), 1\} + \log h^0(A, M_A)}{\Delta_{\mathrm{tot}}(A, M_A)} \;\le\; \Xi(g).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Put $H := \max\{\hFal(A), 1\} \ge 1$. By \S\ref{subsec:heights}(4a) (Gaudron--R\'emond \cite[Theorem~1.1, p.~2058]{GR14b} over $k = \Q$, using \eqref{eq:gr-omega} and $h_F(A) = \hFal(A) - \frac{g}{2}\log\pi \le H$), $A/\Q$ admits a $\Q$-rational symmetric ample line bundle $L_0$ satisfying
+\[
+g!\, h^0(A, L_0) \;=\; \deg_{L_0}(A) \;\le\; \Bigl((14g)^{64g^2} H^2\Bigr)^{2^{10} g^3}.
+\]
+By minimality of $M_A$, $h^0(A, M_A) \le h^0(A, L_0)$. Taking logarithms and using $\log H \le H$ (since $H \ge 1$) yields
+\[
+\log h^0(A, M_A) \;\le\; 2^{10} g^3\bigl(64 g^2 \log(14g) + 2\log H\bigr) \;\le\; C_{\mathrm{pol}}(g)\, H.
+\]
+Dividing by $\Delta_{\mathrm{tot}}(A, M_A) \ge c_*(g)\, H$ (Proposition~\ref{prop:slope-floor}) gives \eqref{eq:min-pol-ratio}.
+\end{proof}
+
+\subsection{Uniform cell-coset bound and proof of Theorem~\ref{thm:merel}}
+\label{subsec:merel-proof}
+
+\begin{proposition}[Uniform cell-coset bound for rational torsion over $\Q$]
+\label{prop:tors-coset}
+Assume Hypothesis~\textup{(S$_g$)}. Set $C_g^{\mathrm{cell}} := \max\{1, N_{\mathrm{thresh}}(g), C_{\mathrm{eval}}(g)\}$ from Proposition~\ref{prop:master-eval} and $K_*(g) := C_g^{\mathrm{cell}}\cdot \max\{1, \Xi(g)\}$. For every $g$-dimensional abelian variety $A/\Q$ with minimal-degree symmetric ample line bundle $M_A$ over $\Q$, partitioning $A(\Q)_{\tors} = \bigsqcup_{j=1}^{\Ncell(g)} \Gamma_j$ according to the $\Ncell(g) = (2g(g+2))^g$ archimedean cells of \S\ref{subsec:jets-statement}, for every $j \in \{1, \dots, \Ncell(g)\}$ there exists a proper abelian subvariety $A'_j \subsetneq A$ defined over $\Q$ such that
+\begin{equation}
+\label{eq:tors-coset}
+\left(\#\frac{\Gamma_j + A'_j}{A'_j} \cdot \frac{h^0(A'_j, M_A|_{A'_j})}{h^0(A, M_A)}\right)^{\!\frac{1}{g - \dim A'_j}} \;\le\; K_*(g).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $j \in \{1, \dots, \Ncell(g)\}$. If $\Gamma_j = \emptyset$, take $A'_j := \{0\} \subsetneq A$; then \eqref{eq:tors-coset} holds trivially. If $\Gamma_j \neq \emptyset$, then $\Gamma_j \subseteq A(\Q)_{\tors}$ is finite (by Mordell--Weil), nonempty, contained in a single archimedean cell, and satisfies $\hhat_{M_A}(x) = 0 \le c_{\mathrm{sm}}(g)\,\Delta_{\mathrm{tot}}(A, M_A)$ for all $x \in \Gamma_j$. Applying Proposition~\ref{prop:master-eval} \eqref{eq:master-N-bound} to $(A, M_A)$ and $\Gamma = \Gamma_j$ yields a proper abelian subvariety $A'_j \subsetneq A$ defined over $\Q$ such that
+\[
+\begin{aligned}
+\left(\#\frac{\Gamma_j + A'_j}{A'_j} \cdot \frac{h^0(A'_j, M_A|_{A'_j})}{h^0(A, M_A)}\right)^{\!\frac{1}{g - \dim A'_j}}
+&\;\le\; C_g^{\mathrm{cell}}\cdot \max\!\left(1,\; \frac{\max\{\hFal(A), 1\} + \log h^0(A, M_A)}{\Delta_{\mathrm{tot}}(A, M_A)}\right)\\
+&\;\le\; K_*(g),
+\end{aligned}
+\]
+where the last step is Corollary~\ref{cor:min-pol-ratio} \eqref{eq:min-pol-ratio}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:merel}]
+We proceed in three steps, assuming Hypothesis~(S$_{8gd}$).
+
+\medskip\noindent\emph{Step~1: Strong induction on dimension $r \le 8gd$ over $\Q$ with minimal-polarization cancellation.}
+We prove by strong induction on $r \in \{0, 1, \dots, 8gd\}$ that there exists an explicit constant $B_0(r) < \infty$ such that every $r$-dimensional abelian variety $A/\Q$ with minimal-degree $\Q$-rational symmetric ample line bundle $M_A$ satisfies
+\begin{equation}
+\label{eq:ind-tors}
+\#A(\Q)_{\tors} \;\le\; h^0(A, M_A)\cdot B_0(r).
+\end{equation}
+For $r = 0$, $A = \{0\}$ has $h^0(A, M_A) = 1$ and $\#A(\Q)_{\tors} = 1$, so $B_0(0) := 1$ works.
+
+Now let $1 \le r \le 8gd$ and assume \eqref{eq:ind-tors} holds for all dimensions $0 \le r' \le r - 1$. Let $A/\Q$ be an $r$-dimensional abelian variety with minimal-degree $\Q$-rational symmetric ample bundle $M_A$, and partition $A(\Q)_{\tors} = \bigsqcup_{j=1}^{\Ncell(r)} \Gamma_j$ into the $\Ncell(r) = (2r(r+2))^r$ archimedean cells. For each $j$, Proposition~\ref{prop:tors-coset} produces a proper abelian subvariety $A'_j \subsetneq A$ defined over $\Q$, of dimension $r_j := \dim A'_j \in \{0, \dots, r-1\}$, satisfying
+\[
+\#\frac{\Gamma_j + A'_j}{A'_j} \;\le\; \frac{h^0(A, M_A)}{h^0(A'_j, M_A|_{A'_j})}\cdot K_*(r)^{r - r_j}.
+\]
+Because $\Gamma_j \subseteq A(\Q)_{\tors}$, any two points $x_1, x_2 \in \Gamma_j$ in the same coset of $A'_j$ satisfy $x_1 - x_2 \in A'_j(\Q)_{\tors}$, so each coset in $(\Gamma_j + A'_j)/A'_j$ meets $\Gamma_j$ in at most $\#A'_j(\Q)_{\tors}$ points. By the induction hypothesis \eqref{eq:ind-tors} applied to $A'_j/\Q$ with its own minimal-degree $\Q$-rational symmetric ample bundle $M_{A'_j}$,
+\[
+\#A'_j(\Q)_{\tors} \;\le\; h^0(A'_j, M_{A'_j})\cdot B_0(r_j).
+\]
+Since $M_A|_{A'_j}$ is a symmetric ample line bundle on $A'_j$ defined over $\Q$, minimality of $M_{A'_j}$ yields the exact cancellation
+\[
+\frac{h^0(A'_j, M_{A'_j})}{h^0(A'_j, M_A|_{A'_j})} \;\le\; 1
+\]
+(including $r_j = 0$, where $h^0(\{0\}, \calO) = 1$). Multiplying the coset bound by $\#A'_j(\Q)_{\tors}$ gives
+\[
+\#\Gamma_j \;\le\; h^0(A, M_A)\cdot K_*(r)^{r - r_j} B_0(r_j) \;\le\; h^0(A, M_A)\cdot \max_{0 \le r' \le r-1}\!\bigl(K_*(r)^{r - r'} B_0(r')\bigr).
+\]
+Summing over $j = 1, \dots, \Ncell(r)$ establishes \eqref{eq:ind-tors} with
+\[
+B_0(r) \;:=\; \Ncell(r)\cdot \max_{0 \le r' \le r-1}\!\bigl(K_*(r)^{r - r'} B_0(r')\bigr).
+\]
+
+\medskip\noindent\emph{Step~2: Outer Zarhin's trick (eliminating $h^0(A, M_A)$ over $\Q$).}
+For any integer $1 \le g' \le gd$ and any $g'$-dimensional abelian variety $A/\Q$, choosing any $\Q$-rational symmetric ample line bundle on $A$ (such as $M_A$ from Corollary~\ref{cor:min-pol-ratio}), Zarhin's trick (Lemma~\ref{lem:zarhin} below, proved independently of this section) equips $Z(A) = A^4 \times (A^\vee)^4$ (dimension $8g' \le 8gd$) with a $\Q$-rational symmetric ample line bundle $M$ satisfying $h^0(Z(A), M) = 1$; thus $h^0(Z(A), M_{Z(A)}) = 1$. Since $(P_1, P_2, P_3, P_4) \mapsto (P_1, P_2, P_3, P_4, 0, 0, 0, 0)$ embeds $A(\Q)_{\tors}^4$ into $Z(A)(\Q)_{\tors}$, Step~1 \eqref{eq:ind-tors} in dimension $8g'$ yields
+\begin{equation}
+\label{eq:tors-Q}
+\#A(\Q)_{\tors} \;\le\; \bigl(\#Z(A)(\Q)_{\tors}\bigr)^{1/4} \;\le\; B_0(8g')^{1/4} \;=:\; B(g', 1).
+\end{equation}
+
+\medskip\noindent\emph{Step~3: Weil restriction from $K$ to $\Q$.}
+Let $K$ be any number field with $d_K = [K : \Q] \le d$ and let $A/K$ be a $g$-dimensional abelian variety. The Weil restriction $A_1 := \Res_{K/\Q}(A)$ is an abelian variety over $\Q$ of dimension $g d_K \le g d$ with a canonical group isomorphism $A_1(\Q) \cong A(K)$, hence $A_1(\Q)_{\tors} \cong A(K)_{\tors}$. Applying \eqref{eq:tors-Q} to $A_1/\Q$ gives
+\[
+\#A(K)_{\tors} \;=\; \#A_1(\Q)_{\tors} \;\le\; B(g d_K, 1) \;\le\; \max_{1 \le r \le d} B(gr, 1) \;=:\; B(g, d),
+\]
+proving \eqref{eq:merel-main}. The Jacobian statement follows immediately by taking $A = J(C)/K$.
+\end{proof}
+
+\subsection{Immediate corollaries and comparison with the Coleman--R\'emond route}
+\label{subsec:merel-cor}
+
+\begin{corollary}[Bounded-degree torsion points]
+\label{cor:bdd-deg-tors}
+Under Hypothesis~\textup{(S$_{8g d d'}$)}, for every number field $K$ with $[K : \Q] \le d$ and every $g$-dimensional abelian variety $A/K$:
+\begin{enumerate}
+\item Every torsion point $P \in A(\overline{K})_{\tors}$ with $[K(P) : K] \le d'$ has order at most $B(g, d d')$.
+\item In particular, $A/K$ admits no $K$-rational point of exact order $N > B(g, d)$, without any semistability, principal-polarization, or full-level-structure restriction (extending the full-level bounds of \cite[Theorem~B]{AVA17} under Vojta's conjecture and the prime-power full-level bounds of \cite[Theorem~1.1]{AVA18} under Lang's conjecture).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For (1), set $F := K(P)$; then $[F : \Q] = [F : K][K : \Q] \le d d'$ and $P \in A(F)_{\tors}$, so $\ord(P) \le \#A(F)_{\tors} \le B(g, d d')$ by Theorem~\ref{thm:merel}. Part~(2) is the specialization $d' = 1$.
+\end{proof}
+
+\begin{remark}[Direct Arakelov proof versus the indirect Coleman--R\'emond route]
+\label{rem:coleman-free}
+R\'emond \cite[Theorem~1.1(3)]{Rem18} proved that Coleman's endomorphism-finiteness conjecture (linked to weak Bombieri--Lang via \cite{AVA18,OSZ21}) implies uniform torsion boundedness $\#A(K)_{\tors} \le c(g, d)$. Our proof of Theorem~\ref{thm:merel} is completely independent of Coleman's conjecture and of \cite{Rem18}: it operates directly inside the perturbed-metric Arakelov architecture of Section~\ref{sec:jets} and Proposition~\ref{prop:slope-floor}, produces an explicit recursive formula for $B(g, d)$ in terms of $(C_1^{\Q}, C_2)$, and feeds directly into Section~\ref{sec:lang-silverman} to prove the full uniform Lang--Silverman height lower bound conjecture from the same framework (whereas \cite[Theorem~1.1(3)]{Rem18} addresses torsion rather than canonical heights).
+\end{remark}
+
+\section{Line-bundle Zarhin's trick, lattice box covering, and uniform Lang--Silverman}
+\label{sec:lang-silverman}
+
+We now prove Theorem~\ref{thm:lang-silverman} (and deduce Corollary~\ref{cor:combined-oai}) in four self-contained steps: line-bundle Zarhin's trick (\S\ref{subsec:zarhin}), small-point coset covering on principally polarized varieties over $\Q$ (\S\ref{subsec:small-points}), a $\Z^8$ lattice box-coset union bound handling cell-dependent subvarieties (\S\ref{subsec:box-cosets}), and Weil-restriction Faltings-height descent (\S\ref{subsec:weil-res}).
+
+\subsection{Line-bundle version of Zarhin's trick}
+\label{subsec:zarhin}
+
+To eliminate all dependence of $\kappa(g, d)$ on the polarization degree $h^0(A, L)$---including non-principal and arbitrarily imbalanced polarizations on products---we give a self-contained proof of the line-bundle form of Zarhin's trick (\cite[Lemma~B.1]{GG26}, building on \cite{Zar74}).
+
+\begin{lemma}[Line-bundle Zarhin's trick]
+\label{lem:zarhin}
+Let $A$ be a $g$-dimensional abelian variety defined over a number field $k$ (in particular $k = \Q$), and let $L$ be any symmetric ample line bundle on $A/k$. Put $Z(A) := A^4 \times (A^\vee)^4$ (of dimension $G = 8g$). Then there exist a symmetric ample line bundle $M$ on $Z(A)$ defined over $k$ satisfying $h^0(Z(A), M) = 1$ (a principal polarization) and a $k$-isogeny $\pi \colon A^8 \to Z(A)$ such that $\pi^* M$ and $L^{\boxtimes 8}$ induce the same polarization on $A^8$. In particular, for all $(x_1, \dots, x_8) \in A^8(\overline{\Q})$,
+\begin{equation}
+\label{eq:zarhin-height}
+\hhat_M\bigl(\pi(x_1, \dots, x_8)\bigr) \;=\; \sum_{j=1}^8 \hhat_L(x_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any line bundle $N$ on an abelian variety $Y$, write $\phi_N \colon Y \to Y^\vee$, $y \mapsto t_y^* N \otimes N^{\otimes(-1)}$, for the induced homomorphism. By Mumford's vanishing theorem for the ample bundle $L$, $H^i(A, L) = 0$ for $i > 0$, so $h := h^0(A, L) = \chi(A, L) \ge 1$ and $\deg \phi_L = h^2$.
+
+Let $\calP_A$ be the normalized Poincar\'e bundle on $A \times A^\vee$, with projections $q_1 \colon A \times A^\vee \to A$ and $q_2 \colon A \times A^\vee \to A^\vee$. Because $q_1^* L \otimes \calP_A$ is ample on every fiber of $q_2$, we have $R^i q_{2*}(q_1^* L \otimes \calP_A) = 0$ for $i > 0$, and $q_{2*}(q_1^* L \otimes \calP_A)$ is locally free of rank $h$ on $A^\vee$ over $k$. Define
+\[
+L^\dagger \;:=\; \bigl(\det q_{2*}(q_1^* L \otimes \calP_A)\bigr)^{\otimes(-1)} \;\in\; \Pic(A^\vee).
+\]
+Pulling back along $\id_A \times \phi_L \colon A \times A \to A \times A^\vee$ (with projections $p_1, p_2$ and addition $m \colon A \times A \to A$), the theorem of the square gives $(\id_A \times \phi_L)^*(q_1^* L \otimes \calP_A) \cong m^* L \otimes p_2^* L^{\otimes(-1)}$. Cohomology and base change together with the fiberwise-translation automorphism $(a, b) \mapsto (a + b, b)$ of $A \times A$ yield
+\[
+\phi_L^* q_{2*}(q_1^* L \otimes \calP_A) \;\cong\; p_{2*}(m^* L) \otimes L^{\otimes(-1)} \;\cong\; H^0(A, L) \otimes_k L^{\otimes(-1)},
+\]
+so taking inverse determinants gives $\phi_L^* L^\dagger \cong L^{\otimes h}$. Since $\phi_L$ is finite surjective and $L^{\otimes h}$ is ample, $L^\dagger$ is ample; moreover $\phi_L^\vee \circ \phi_{L^\dagger} \circ \phi_L = \phi_{\phi_L^* L^\dagger} = [h]_{A^\vee} \circ \phi_L$, so cancelling the surjection $\phi_L$ on the right and dualizing gives $\phi_{L^\dagger} \circ \phi_L = [h]_A$. Furthermore, $L^\dagger$ is symmetric: since $L$ is symmetric and $([-1]_A \times \id_{A^\vee})^*\calP_A \cong \calP_A^{\otimes(-1)} \cong (\id_A \times [-1]_{A^\vee})^*\calP_A$, we have $(\id_A \times [-1]_{A^\vee})^*(q_1^* L \otimes \calP_A) \cong ([-1]_A \times \id_{A^\vee})^*(q_1^* L \otimes \calP_A)$, and pushing forward along $q_2$ yields $[-1]_{A^\vee}^* L^\dagger \cong L^\dagger$.
+
+Since $h - 1 \ge 0$, Lagrange's four-square theorem supplies $a_1, a_2, a_3, a_4 \in \Z$ with $a_1^2 + a_2^2 + a_3^2 + a_4^2 = h - 1$. Set
+\[
+J \;:=\; \begin{pmatrix} a_1 & -a_2 & -a_3 & -a_4 \\ a_2 & a_1 & a_4 & -a_3 \\ a_3 & -a_4 & a_1 & a_2 \\ a_4 & a_3 & -a_2 & a_1 \end{pmatrix} \;\in\; M_4(\Z) \;\subseteq\; \End_k(A^4),
+\]
+with transpose $J^t \in \End_k(A^4)$. Direct multiplication gives $J \circ J^t = J^t \circ J = [h - 1]_{A^4}$. Because $\phi_{L^{\boxtimes 4}} = \operatorname{diag}(\phi_L, \phi_L, \phi_L, \phi_L)$ is scalar-diagonal on $A^4$, both $J$ and $J^t$ commute with $\phi_{L^{\boxtimes 4}}$ (and with $\phi_{(L^\dagger)^{\boxtimes 4}}$ under the dual identification).
+
+Write $Y := A^4$, so $Z(A) = Y \times Y^\vee$ with projections $p_1, p_2$ and normalized Poincar\'e bundle $\calP_Y$. Define $\rho \colon Y \times Y^\vee \to Y \times Y^\vee$ by $\rho(x, y) := (-J^t x, y)$, the $k$-line bundle
+\[
+M \;:=\; p_1^* L^{\boxtimes 4} \otimes p_2^* (L^\dagger)^{\boxtimes 4} \otimes \rho^*\calP_Y,
+\]
+and the $k$-morphism
+\[
+\pi \colon A^8 = Y \times Y \longrightarrow Z(A) = Y \times Y^\vee, \qquad \pi(x, y) \;:=\; \bigl(Jx - y,\; \phi_{L^{\boxtimes 4}}(x)\bigr).
+\]
+Then $M$ is symmetric (since $L^{\boxtimes 4}$ and $(L^\dagger)^{\boxtimes 4}$ are symmetric, $([-1]_Y \times [-1]_{Y^\vee})^*\calP_Y \cong \calP_Y$, and $\rho$ commutes with $[-1]$). Since $\pi(x, y) = (0, 0)$ if and only if $x \in \ker\phi_{L^{\boxtimes 4}}$ and $y = Jx$, $\ker\pi \cong \ker\phi_{L^{\boxtimes 4}}$ has order $(\deg \phi_L)^4 = h^8$, so $\pi$ is a $k$-isogeny of degree $h^8$ with dual $\pi^\vee = \bigl(\begin{smallmatrix} J^t & \phi_{L^{\boxtimes 4}} \\ -1 & 0 \end{smallmatrix}\bigr)$ of degree $h^8$. Moreover, $\phi_{\calP_Y} = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$ and $\rho^\vee = \bigl(\begin{smallmatrix} -J & 0 \\ 0 & 1 \end{smallmatrix}\bigr)$ give
+\[
+\phi_M \;=\; \begin{pmatrix} \phi_{L^{\boxtimes 4}} & -J \\ -J^t & \phi_{(L^\dagger)^{\boxtimes 4}} \end{pmatrix}.
+\]
+Using $J\phi_{L^{\boxtimes 4}} = \phi_{L^{\boxtimes 4}} J$, $J^t J = [h - 1]$, and $\phi_{(L^\dagger)^{\boxtimes 4}}\phi_{L^{\boxtimes 4}} = [h]$, block multiplication yields
+\[
+\phi_M \circ \pi \;=\; \begin{pmatrix} 0 & -\phi_{L^{\boxtimes 4}} \\ 1 & J^t \end{pmatrix},
+\qquad
+\phi_{\pi^* M} \;=\; \pi^\vee \circ \phi_M \circ \pi \;=\; \begin{pmatrix} \phi_{L^{\boxtimes 4}} & 0 \\ 0 & \phi_{L^{\boxtimes 4}} \end{pmatrix} \;=\; \phi_{L^{\boxtimes 8}}.
+\]
+Hence $\calT := \pi^* M \otimes (L^{\boxtimes 8})^{\otimes(-1)} \in \Pic^0(A^8)$. Therefore $\pi^* M$ is algebraically equivalent to the ample bundle $L^{\boxtimes 8}$, hence ample, and finiteness of $\pi$ forces $M$ to be ample on $Z(A)$. Taking degrees in $\pi^\vee \circ \phi_M \circ \pi = \phi_{L^{\boxtimes 8}}$ gives $h^8 (\deg\phi_M) h^8 = h^{16}$, so $\deg\phi_M = 1$ and $h^0(Z(A), M) = \sqrt{\deg\phi_M} = 1$.
+
+Finally, because both $\pi^* M$ and $L^{\boxtimes 8}$ are symmetric, $\calT \in \Pic^0(A^8)$ satisfies $[-1]^*\calT \cong \calT$, whence $\calT^{\otimes 2} \cong \calO_{A^8}$ and $\hhat_{\calT} \equiv 0$. By functoriality and additivity of the canonical height \cite[Theorem~B.5.6]{HS00}, \eqref{eq:zarhin-height} follows.
+\end{proof}
+
+\subsection{Small-point coset covering for principally polarized varieties over \texorpdfstring{$\Q$}{Q}}
+\label{subsec:small-points}
+
+\begin{proposition}[Uniform small-point coset covering over $\Q$]
+\label{prop:small-points}
+Let $G \ge 1$ be an integer, and assume Hypothesis~\textup{(S$_G$)}. Then there exist explicit constants $\Ncell(G) = (2G(G+2))^G$, $\varepsilon_0(G) > 0$, and $C_{\mathrm{cos}}(G) \ge 1$ depending only on $G$ (and $(C_1^{\Q}(G), C_2(G))$) with the following property. Let $B/\Q$ be any $G$-dimensional abelian variety equipped with a $\Q$-rational symmetric ample line bundle $M$ inducing a principal polarization ($h^0(B, M) = 1$), and define the set of small rational points
+\begin{equation}
+\label{eq:gamma-B}
+\Gamma_B \;:=\; \Bigl\{x \in B(\Q) \;:\; \hhat_M(x) \;\le\; \varepsilon_0(G)\cdot \max\bigl\{\hFal(B),\, 1\bigr\}\Bigr\}.
+\end{equation}
+Then $\Gamma_B$ admits a decomposition $\Gamma_B = \bigsqcup_{j=1}^{\Ncell(G)} \Gamma_{B, j}$ such that for \emph{each} $j \in \{1, \dots, \Ncell(G)\}$ there exists a proper abelian subvariety $A'_j \subsetneq B$ defined over $\Q$ satisfying
+\begin{equation}
+\label{eq:small-cosets}
+\#\frac{\Gamma_{B, j} + A'_j(\Q)}{A'_j(\Q)} \;\le\; C_{\mathrm{cos}}(G)^{G - \dim A'_j}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $H := \max\{\hFal(B), 1\} \ge 1$. Applying Proposition~\ref{prop:slope-floor} directly to the $G$-dimensional abelian variety $B/\Q$ with its $\Q$-rational symmetric ample bundle $M$ (using $B$'s semistable level field $K'_B = \Q(Z(B)[n_{8G}])$ and exceptional set $S_{8G}$ under Hypothesis~\textup{(S$_G$)}) gives
+\begin{equation}
+\label{eq:B-slope-floor}
+\Delta_{\mathrm{tot}}(B, M) \;\ge\; c_*(G)\, H.
+\end{equation}
+Let $c_{\mathrm{sm}}(G), N_{\mathrm{thresh}}(G), C_{\mathrm{eval}}(G) > 0$ be the constants of Proposition~\ref{prop:master-eval} in dimension $G$, and set
+\[
+\varepsilon_0(G) \;:=\; c_{\mathrm{sm}}(G)\, c_*(G) \;>\; 0,
+\qquad
+C_{\mathrm{cos}}(G) \;:=\; \max\!\left\{1,\;\; N_{\mathrm{thresh}}(G),\;\; \frac{C_{\mathrm{eval}}(G)}{c_*(G)}\right\} \;\ge\; 1.
+\]
+Since $M$ is ample, $\Gamma_B$ is finite by Northcott's theorem, and every $x \in \Gamma_B$ satisfies $\hhat_M(x) \le \varepsilon_0(G) H \le c_{\mathrm{sm}}(G)\,\Delta_{\mathrm{tot}}(B, M)$ by \eqref{eq:B-slope-floor}. Partition $\Gamma_B = \bigsqcup_{j=1}^{\Ncell(G)} \Gamma_{B, j}$ according to the $\Ncell(G) = (2G(G+2))^G$ archimedean cells of \S\ref{subsec:jets-statement} for $(B, M)$.
+
+Fix $j \in \{1, \dots, \Ncell(G)\}$. If $\Gamma_{B, j} = \emptyset$, take $A'_j := \{0\}$. If $\Gamma_{B, j} \neq \emptyset$, applying Proposition~\ref{prop:master-eval} \eqref{eq:master-N-bound} with $h = h^0(B, M) = 1$ (so $\log h = 0$) and combining with \eqref{eq:B-slope-floor} yields a proper abelian subvariety $A'_j \subsetneq B$ defined over $\Q$ such that
+\[
+\begin{aligned}
+\left(\#\frac{\Gamma_{B, j} + A'_j(\Q)}{A'_j(\Q)} \cdot \frac{h^0(A'_j, M|_{A'_j})}{h^0(B, M)}\right)^{\!\frac{1}{G - \dim A'_j}}
+&\;\le\; \max\!\left\{N_{\mathrm{thresh}}(G),\;\; C_{\mathrm{eval}}(G)\,\frac{H}{\Delta_{\mathrm{tot}}(B, M)}\right\}\\
+&\;\le\; C_{\mathrm{cos}}(G).
+\end{aligned}
+\]
+Raising both sides to the power $G - \dim A'_j \ge 1$ and noting $h^0(A'_j, M|_{A'_j}) = \chi(A'_j, M|_{A'_j}) \ge 1 = h^0(B, M)$ yields \eqref{eq:small-cosets}.
+\end{proof}
+
+\subsection{Lattice box covering obstruction and proof over \texorpdfstring{$\Q$}{Q}}
+\label{subsec:box-cosets}
+
+In Proposition~\ref{prop:small-points}, the proper abelian subvariety $A'_j \subsetneq Z(A)$ depends on the cell index $j \in \{1, \dots, \Ncell(G)\}$. Rather than working with a single cell-independent subvariety before applying the pigeonhole principle (as in \cite[\S12.5, (12.15)]{GG26}), we pull the entire covering back to the integer box $\calB_R := \{0, 1, \dots, R\}^8 \subset \Z^8$ and sum all $j$-dependent coset intersections directly (Figure~\ref{fig:box-cosets}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  every node/.style={inner sep=1.8pt},
+  newfill/.style={fill=green!50!teal!28},
+  newhatch/.style={pattern=north east lines, pattern color=green!42!black!55},
+  callout/.style={draw=black!55, fill=white, rounded corners=2pt, inner sep=2.2pt, align=center, line width=0.45pt}
+]
+
+\node[font=\small\bfseries, anchor=south] at (7.35, 5.78)
+  {$\mathbb{Z}^8$ Lattice Box-Coset Covering Obstruction (Lemma~5.3 \& Proposition~5.4)};
+\node[font=\fontsize{6.5}{7.6}\selectfont, text=black!72, anchor=south] at (7.35, 5.40)
+  {Cell-dependent proper subvarieties $A'_1, \dots, A'_{N_{\mathrm{cell}}(G)} \subsetneq Z(A)$ pull back to varying-direction cosets leaving $> \tfrac{1}{2}(R_0+1)^8$ points uncovered};
+
+\begin{scope}[shift={(0.78, 0.72)}]
+  \node[font=\scriptsize\bfseries, anchor=south] at (1.96, 4.14)
+    {(a) 2D slice of $\mathcal{B}_{R_0} = \{0, \dots, R_0\}^8 \subset \mathbb{Z}^8$};
+
+  \fill[green!12!white] (0, 0) rectangle (3.92, 3.92);
+  \draw[black!78, line width=0.80pt] (0, 0) rectangle (3.92, 3.92);
+
+  \foreach \i in {0,...,7} {
+    \draw[gray!22, line width=0.30pt] (\i*0.56, 0) -- (\i*0.56, 3.92);
+    \draw[gray!22, line width=0.30pt] (0, \i*0.56) -- (3.92, \i*0.56);
+  }
+
+  \draw[blue!75!black, line width=1.10pt] (0, 0.56) -- (3.92, 2.52);
+  \draw[blue!75!black, line width=1.10pt] (0, 2.24) -- (3.36, 3.92);
+
+  \draw[red!75!black, line width=1.10pt, dashed] (0.56, 0) -- (2.52, 3.92);
+  \draw[red!75!black, line width=1.10pt, dashed] (2.24, 0) -- (3.92, 3.36);
+
+  \draw[violet!80!black, line width=1.15pt, dash dot] (0, 3.36) -- (3.36, 0);
+
+  \foreach \ix in {0,...,7} {
+    \foreach \iy in {0,...,7} {
+      \pgfmathtruncatemacro{\onblue}{(\iy*2 == \ix + 2) || (\iy*2 == \ix + 8) ? 1 : 0}
+      \pgfmathtruncatemacro{\onred}{(\iy == 2*\ix - 2) || (\iy == 2*\ix - 8) ? 1 : 0}
+      \pgfmathtruncatemacro{\onpurp}{(\ix + \iy == 6) ? 1 : 0}
+      \pgfmathtruncatemacro{\covered}{(\onblue + \onred + \onpurp) > 0 ? 1 : 0}
+      \ifnum\covered=1
+        \fill[white] (\ix*0.56, \iy*0.56) circle (2.05pt);
+        \draw[black!85, line width=0.72pt] (\ix*0.56, \iy*0.56) circle (2.05pt);
+      \else
+        \fill[green!42!black] (\ix*0.56, \iy*0.56) circle (2.05pt);
+      \fi
+    }
+  }
+
+  \node[anchor=east, font=\fontsize{5.8}{6.8}\selectfont] at (-0.10, 0) {$0$};
+  \node[anchor=east, font=\fontsize{5.8}{6.8}\selectfont] at (-0.10, 3.92) {$R_0$};
+  \node[anchor=north, font=\fontsize{5.8}{6.8}\selectfont] at (0, -0.08) {$0$};
+  \node[anchor=north, font=\fontsize{5.8}{6.8}\selectfont] at (3.92, -0.08) {$R_0$};
+  \node[anchor=north, font=\fontsize{5.8}{6.8}\selectfont] at (1.96, -0.10) {Lattice coordinates $(a_1, \dots, a_8)$};
+
+  \begin{scope}[shift={(-0.28, -0.58)}]
+    \draw[blue!75!black, line width=1.05pt] (0, 0) -- (0.30, 0);
+    \node[anchor=west, font=\fontsize{4.9}{5.8}\selectfont] at (0.32, 0) {$\Lambda(A'_1)$};
+    \draw[red!75!black, line width=1.05pt, dashed] (1.16, 0) -- (1.46, 0);
+    \node[anchor=west, font=\fontsize{4.9}{5.8}\selectfont] at (1.48, 0) {$\Lambda(A'_2)$};
+    \draw[violet!80!black, line width=1.05pt, dash dot] (2.32, 0) -- (2.62, 0);
+    \node[anchor=west, font=\fontsize{4.9}{5.8}\selectfont] at (2.64, 0) {$\Lambda(A'_3)$};
+    \fill[white] (3.55, 0) circle (1.75pt);
+    \draw[black!85, line width=0.65pt] (3.55, 0) circle (1.75pt);
+    \node[anchor=west, font=\fontsize{4.9}{5.8}\selectfont] at (3.64, 0) {hit};
+    \fill[green!42!black] (4.16, 0) circle (1.75pt);
+    \node[anchor=west, font=\fontsize{4.9}{5.8}\selectfont] at (4.24, 0) {open};
+  \end{scope}
+\end{scope}
+
+\begin{scope}[shift={(5.55, 0.72)}]
+  \node[font=\scriptsize\bfseries, anchor=south] at (4.42, 4.14)
+    {(b) Projection bound \& union-bound covering budget};
+
+  \draw[gray!45, rounded corners=2pt, fill=gray!5, line width=0.45pt] (0, 2.24) rectangle (8.85, 3.98);
+  \node[anchor=north west, font=\fontsize{4.9}{6.0}\selectfont, align=left] at (0.16, 3.91)
+    {\textbf{Per-coset bound via injective $\mathrm{pr}_J \colon \tilde{\Lambda}_j\otimes\mathbb{Q} \xrightarrow{\sim} \mathbb{Q}^J$} ($|J| = 8 - r_j$):};
+
+  \begin{scope}[shift={(0.24, 2.52)}]
+    \fill[blue!10] (0, 0.14) -- (1.82, 0.76) -- (2.08, 0.92) -- (0.26, 0.30) -- cycle;
+    \draw[blue!75!black, line width=0.95pt] (0, 0.22) -- (1.96, 0.85);
+    \foreach \t in {0.15, 0.40, 0.65, 0.90} {
+      \pgfmathsetmacro{\px}{1.96*\t}
+      \pgfmathsetmacro{\py}{0.22 + 0.63*\t}
+      \fill[blue!75!black] (\px, \py) circle (1.4pt);
+      \draw[gray!60, densely dotted, ->, line width=0.45pt] (\px, \py) -- (\px, 0.04);
+      \fill[black!75] (\px, 0) circle (1.2pt);
+    }
+    \draw[black!75, line width=0.80pt] (0, 0) -- (2.04, 0);
+    \node[anchor=west, font=\fontsize{4.85}{5.85}\selectfont] at (2.20, 0.82)
+      {$v + \Lambda(A'_j)$ (corank $r_j \ge \lceil (8g-\dim A'_j)/g \rceil \ge 1$)};
+    \node[anchor=west, font=\fontsize{4.85}{5.85}\selectfont] at (2.20, 0.43)
+      {$\#\bigl((v + \Lambda(A'_j)) \cap \mathcal{B}_{R_0}\bigr) \le (R_0 + 1)^{8 - r_j}$};
+    \node[anchor=west, font=\fontsize{4.85}{5.85}\selectfont, text=black!80] at (2.20, 0.04)
+      {Cell $j$ share $\le M_j (R_0+1)^{-r_j} \le (C_{\mathrm{cos}}^g/(R_0+1))^{r_j}$};
+  \end{scope}
+
+  \node[anchor=west, font=\fontsize{4.9}{5.7}\selectfont, align=left] at (0.04, 1.98)
+    {\textbf{Union bound across $N_{\mathrm{cell}}(G)$ cells}\\
+     \fontsize{4.5}{5.3}\selectfont ($R_0 = \lceil 2 N_{\mathrm{cell}}(G) C_{\mathrm{cos}}^g \rceil \Rightarrow C_{\mathrm{cos}}^g/(R_0+1) < 1/(2 N_{\mathrm{cell}}(G))$):};
+
+  \begin{scope}[shift={(0.28, 0.44)}]
+    \fill[blue!28!white]   (0.00, 0) rectangle (0.98, 0.86);
+    \fill[red!26!white]    (0.98, 0) rectangle (1.82, 0.86);
+    \fill[violet!24!white] (1.82, 0) rectangle (2.56, 0.86);
+    \fill[orange!30!white] (2.56, 0) rectangle (3.42, 0.86);
+
+    \fill[newfill]         (3.42, 0) rectangle (8.28, 0.86);
+    \fill[newhatch]        (3.42, 0) rectangle (8.28, 0.86);
+
+    \draw[black!75, line width=0.75pt] (0, 0) rectangle (8.28, 0.86);
+    \draw[blue!70!black, line width=0.5pt]   (0.98, 0) -- (0.98, 0.86);
+    \draw[red!70!black, line width=0.5pt]    (1.82, 0) -- (1.82, 0.86);
+    \draw[violet!70!black, line width=0.5pt] (2.56, 0) -- (2.56, 0.86);
+    \draw[orange!70!black, line width=0.6pt] (3.42, 0) -- (3.42, 0.86);
+
+    \draw[red!75!black, line width=1.35pt] (4.14, -0.10) -- (4.14, 0.96);
+
+    \node[font=\fontsize{5.2}{6.0}\selectfont, text=black!90] at (0.49, 0.43) {\textbf{$j{=}1$}};
+    \node[font=\fontsize{5.2}{6.0}\selectfont, text=black!90] at (1.40, 0.43) {\textbf{$j{=}2$}};
+    \node[font=\fontsize{5.2}{6.0}\selectfont, text=black!90] at (2.19, 0.43) {\textbf{$j{=}3$}};
+    \node[font=\fontsize{5.2}{6.0}\selectfont, text=black!90] at (2.99, 0.43) {$\cdots$};
+
+    \node[callout, draw=green!42!black, font=\fontsize{5.2}{6.2}\selectfont, inner sep=2.0pt] at (6.24, 0.43)
+      {\textbf{\color{green!35!black}UNCOVERED $> \tfrac{1}{2}(R_0 + 1)^8$}\\
+       \fontsize{4.7}{5.7}\selectfont contradicts $\psi(\mathcal{B}_{R_0}) \subseteq \Gamma_{Z(A)}$};
+
+    \node[anchor=south, font=\fontsize{5.4}{6.4}\selectfont, text=red!72!black] at (4.14, 0.97) {\textbf{$\tfrac{1}{2}$ cap}};
+    \node[anchor=north, font=\fontsize{5.4}{6.4}\selectfont] at (0, -0.05) {$0$};
+    \node[anchor=north, font=\fontsize{5.4}{6.4}\selectfont, text=red!72!black] at (4.14, -0.11) {$\tfrac{1}{2}$};
+    \node[anchor=north, font=\fontsize{5.4}{6.4}\selectfont] at (8.28, -0.05) {$1$};
+
+    \draw[decorate, decoration={brace, amplitude=3.2pt, mirror}, black!75, line width=0.55pt]
+      (0.02, -0.36) -- (3.40, -0.36)
+      node[midway, below=3.5pt, font=\fontsize{5.1}{6.1}\selectfont]
+      {$\sum_{j=1}^{N_{\mathrm{cell}}(G)}\!(C_{\mathrm{cos}}^g/(R_0+1))^{r_j} < \tfrac{1}{2}$};
+
+    \node[anchor=north, font=\fontsize{5.4}{6.4}\selectfont] at (6.24, -0.44) {Fraction of $(R_0+1)^8$ lattice points};
+  \end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The $\Z^8$ lattice box-coset union bound (Lemma~\ref{lem:box-cosets} and Proposition~\ref{prop:ls-Q}, on Zarhin's $G = 8g$-dimensional abelian variety $Z(A) = A^4 \times (A^\vee)^4$ with $\psi \colon \Z^8 \to Z(A)(\Q)$). Across the $\Ncell(G)$ archimedean cells covering the small-point set $\Gamma_{Z(A)}$ of \eqref{eq:gamma-B}, cell $j$ lies in $M_j \le C_{\mathrm{cos}}^{G - \dim A'_j}$ cosets of a cell-dependent proper subvariety $A'_j \subsetneq Z(A)$ (where $C_{\mathrm{cos}} := C_{\mathrm{cos}}(G)$). Pulling back along $\psi$ yields subgroups $\Lambda(A'_j) \subseteq \Z^8$ with saturations $\tilde{\Lambda}_j$ and coranks $r_j \ge \lceil (8g - \dim A'_j)/g \rceil \ge 1$; choosing $R_0 = \lceil 2\Ncell(G)C_{\mathrm{cos}}^g \rceil$ forces all coset intersections to cover strictly less than half of $\calB_{R_0}$.}
+\label{fig:box-cosets}
+\end{figure}
+
+\begin{lemma}[Lattice box covering obstruction in $\Z^8$]
+\label{lem:box-cosets}
+Let $A/\Q$ be a $g$-dimensional abelian variety, let $L$ be a symmetric ample line bundle on $A/\Q$, and let $P \in A(\Q)$ satisfy $\overline{\Z\cdot P}^{\Zar} = A$. Let $(Z(A), M, \pi)$ be given by Lemma~\ref{lem:zarhin} ($G = 8g$). For each $i \in \{1, \dots, 8\}$, define $\varphi_i \colon A \to Z(A)$ by $\varphi_i(x) := \pi(0, \dots, x, \dots, 0)$ (with $x$ in the $i$-th coordinate), set $Q_i := \varphi_i(P) \in Z(A)(\Q)$, and define the homomorphism
+\[
+\psi \colon \Z^8 \longrightarrow Z(A)(\Q), \qquad \psi(a_1, \dots, a_8) \;:=\; \sum_{i=1}^8 [a_i] Q_i \;=\; \pi\bigl([a_1]P, \dots, [a_8]P\bigr).
+\]
+Then:
+\begin{enumerate}
+\item The subgroup $\Sigma := \psi(\Z^8) = \sum_{i=1}^8 \Z Q_i$ is Zariski dense in $Z(A)$.
+\item For every proper abelian subvariety $A' \subsetneq Z(A)$ defined over $\Q$, the pullback subgroup $\Lambda(A') := \psi^{-1}(A'(\Q)) \subseteq \Z^8$ has corank
+\begin{equation}
+\label{eq:corank-bound}
+r(A') \;:=\; \rank_\Z\bigl(\Z^8 / \Lambda(A')\bigr) \;\ge\; \frac{8g - \dim A'}{g};
+\end{equation}
+in particular, $r(A')$ is a positive integer ($r(A') \ge 1$).
+\item For every integer $R \ge 1$ and every coset $v + \Lambda(A')$ ($v \in \Z^8$), the lattice box $\calB_R := \{0, 1, \dots, R\}^8 \subset \Z^8$ satisfies
+\begin{equation}
+\label{eq:box-slice}
+\#\bigl((v + \Lambda(A')) \cap \calB_R\bigr) \;\le\; (R + 1)^{8 - r(A')}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\Z\cdot P$ is Zariski dense in $A$, the product $(\Z\cdot P)^8$ is Zariski dense in $A^8$. Because $\pi \colon A^8 \to Z(A)$ is surjective and continuous in the Zariski topology, $\Sigma = \pi((\Z\cdot P)^8)$ is Zariski dense in $Z(A)$.
+
+(2) Let $q \colon Z(A) \to Z(A)/A'$ be the quotient morphism, and let $\widetilde{\Lambda} := \{w \in \Z^8 : \exists\, k \in \Z_{\ge 1},\; k w \in \Lambda(A')\}$ be the saturation of $\Lambda(A')$ in $\Z^8$. Then $\Z^8 / \widetilde{\Lambda} \cong \Z^r$ is free abelian of rank $r := r(A') \ge 0$, and $k_0 := [\widetilde{\Lambda} : \Lambda(A')] \ge 1$ is finite. Choose $w_1, \dots, w_r \in \Z^8$ whose images form a $\Z$-basis of $\Z^8 / \widetilde{\Lambda}$. Then $\Z w_1 + \dots + \Z w_r + \Lambda(A')$ has index $k_0$ in $\Z^8$, so $k_0\cdot \Z^8 \subseteq \Z w_1 + \dots + \Z w_r + \Lambda(A')$. Writing $w_k = (c_{k,1}, \dots, c_{k,8}) \in \Z^8$ and defining $\Phi_k := q \circ \bigl(\sum_{i=1}^8 [c_{k,i}]\varphi_i\bigr) \colon A \to Z(A)/A'$ ($1 \le k \le r$), we have $q(\psi(w_k)) = \Phi_k(P)$ and $q(\psi(\Lambda(A'))) = \{0\}$, whence
+\[
+[k_0]\cdot q(\Sigma) \;\subseteq\; \sum_{k=1}^r \Z\Phi_k(P) \;\subseteq\; \im\!\Bigl(\Phi \colon A^r \longrightarrow Z(A)/A',\; (x_1, \dots, x_r) \longmapsto \sum_{k=1}^r \Phi_k(x_k)\Bigr).
+\]
+By (1), $q(\Sigma)$ is Zariski dense in the connected abelian variety $Z(A)/A'$, and surjectivity of $[k_0]$ implies $[k_0]\cdot q(\Sigma)$ is also Zariski dense in $Z(A)/A'$. Since $\im(\Phi)$ is a closed abelian subvariety of $Z(A)/A'$ of dimension at most $g r$, it must equal $Z(A)/A'$, forcing $8g - \dim A' = \dim(Z(A)/A') \le g r$. Because $A' \subsetneq Z(A)$, $8g - \dim A' \ge 1$, so $r \ge (8g - \dim A')/g > 0$ and thus $r \ge 1$.
+
+(3) Since $\Lambda(A') \subseteq \widetilde{\Lambda}$, we have $(v + \Lambda(A')) \cap \calB_R \subseteq (v + \widetilde{\Lambda}) \cap \calB_R$. The $\Q$-subspace $V := \widetilde{\Lambda} \otimes_\Z \Q \subseteq \Q^8$ has dimension $8 - r$. Choose a subset $J \subseteq \{1, \dots, 8\}$ of cardinality $8 - r$ such that the coordinate projection $\pr_J \colon \Q^8 \to \Q^J$ restricts to a linear isomorphism $V \xrightarrow{\sim} \Q^J$. Then $\pr_J$ is injective on $v + \widetilde{\Lambda}$: if $u, u' \in v + \widetilde{\Lambda}$ satisfy $\pr_J(u) = \pr_J(u')$, then $u - u' \in \widetilde{\Lambda} \cap \ker(\pr_J) \subseteq V \cap \ker(\pr_J) = \{0\}$. As $\#\pr_J(\calB_R) = (R + 1)^{8 - r}$, \eqref{eq:box-slice} follows.
+\end{proof}
+
+\begin{proposition}[Uniform Lang--Silverman over $\Q$, strictly independent of $L$]
+\label{prop:ls-Q}
+Let $g \ge 1$ be an integer, and assume Hypothesis~\textup{(S$_{8g}$)}. Then there exists an explicit constant $\kappa(g, 1) > 0$ depending only on $g$ (and $(C_1^{\Q}(8g), C_2(8g))$) such that for every $g$-dimensional abelian variety $A/\Q$, every symmetric ample line bundle $L$ on $A/\Q$, and every rational point $P \in A(\Q)$ with $\overline{\Z\cdot P}^{\Zar} = A$,
+\begin{equation}
+\label{eq:ls-Q}
+\hhat_L(P) \;\ge\; \kappa(g, 1)\cdot \max\bigl\{\hFal(A),\, 1\bigr\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $G := 8g$, and let $\Ncell(G)$, $\varepsilon_0(G) > 0$, and $C_{\mathrm{cos}} := C_{\mathrm{cos}}(G) \ge 1$ be the constants of Proposition~\ref{prop:small-points}. Define the integer box radius and height constant
+\[
+R_0 \;:=\; \bigl\lceil 2\Ncell(G)\,C_{\mathrm{cos}}^g \bigr\rceil \;\ge\; 2,
+\qquad
+\kappa(g, 1) \;:=\; \frac{\varepsilon_0(8g)}{8 R_0^2} \;>\; 0.
+\]
+Suppose for contradiction that \eqref{eq:ls-Q} fails for some triple $(A, L, P)$ over $\Q$, so that
+\[
+\hhat_L(P) \;<\; \kappa(g, 1)\cdot \max\bigl\{\hFal(A),\, 1\bigr\}.
+\]
+
+Let $(Z(A), M, \pi)$ be given by Lemma~\ref{lem:zarhin} and $\psi \colon \Z^8 \to Z(A)(\Q)$ by Lemma~\ref{lem:box-cosets}. Since $\hFal(Z(A)) = 8\hFal(A)$ and $\max\{8h, 1\} \ge \max\{h, 1\}$ holds for \emph{every} real number $h \in \R$ (positive, zero, or negative), we have $\max\{\hFal(Z(A)), 1\} \ge \max\{\hFal(A), 1\}$. For every tuple $a = (a_1, \dots, a_8) \in \calB_{R_0} = \{0, 1, \dots, R_0\}^8$, Lemma~\ref{lem:zarhin} \eqref{eq:zarhin-height} and quadraticity of $\hhat_L$ give
+\[
+\begin{aligned}
+\hhat_M\bigl(\psi(a)\bigr)
+&\;=\; \left(\sum_{i=1}^8 a_i^2\right)\hhat_L(P)
+\;\le\; 8 R_0^2\,\hhat_L(P)\\
+&\;<\; \varepsilon_0(8g)\max\bigl\{\hFal(A),\, 1\bigr\}
+\;\le\; \varepsilon_0(8g)\max\bigl\{\hFal(Z(A)),\, 1\bigr\}.
+\end{aligned}
+\]
+Thus $\psi(\calB_{R_0}) \subseteq \Gamma_{Z(A)}$, where $\Gamma_{Z(A)}$ is defined by \eqref{eq:gamma-B} for $(Z(A), M)$.
+
+By Proposition~\ref{prop:small-points}, $\Gamma_{Z(A)} = \bigsqcup_{j=1}^{\Ncell(G)} \Gamma_{Z(A), j}$, where each $\Gamma_{Z(A), j}$ lies in $M_j \le C_{\mathrm{cos}}^{G - \dim A'_j}$ cosets of $A'_j(\Q)$ for some proper $\Q$-abelian subvariety $A'_j \subsetneq Z(A)$. Pulling back along $\psi$, $\psi^{-1}(\Gamma_{Z(A), j}) \cap \calB_{R_0}$ lies in at most $M_j$ cosets of $\Lambda(A'_j)$ in $\Z^8$. Writing $r_j := r(A'_j) \ge 1$, Lemma~\ref{lem:box-cosets}(2) gives $G - \dim A'_j \le g r_j$, so $C_{\mathrm{cos}}^{G - \dim A'_j} \le C_{\mathrm{cos}}^{g r_j}$ (since $C_{\mathrm{cos}} \ge 1$), and Lemma~\ref{lem:box-cosets}(3) gives
+\[
+\#\bigl(\psi^{-1}(\Gamma_{Z(A), j}) \cap \calB_{R_0}\bigr)
+\;\le\; M_j (R_0 + 1)^{8 - r_j}
+\;\le\; (R_0 + 1)^8 \left(\frac{C_{\mathrm{cos}}^g}{R_0 + 1}\right)^{\!r_j}.
+\]
+Because $\calB_{R_0} = \bigcup_{j=1}^{\Ncell(G)} \bigl(\psi^{-1}(\Gamma_{Z(A), j}) \cap \calB_{R_0}\bigr)$, summing over $j$ and using $\frac{C_{\mathrm{cos}}^g}{R_0 + 1} < \frac{1}{2\Ncell(G)} < 1$ and $r_j \ge 1$ yields
+\[
+(R_0 + 1)^8 \;=\; \#\calB_{R_0}
+\;\le\; (R_0 + 1)^8 \sum_{j=1}^{\Ncell(G)} \left(\frac{C_{\mathrm{cos}}^g}{R_0 + 1}\right)^{\!r_j}
+\;<\; (R_0 + 1)^8 \cdot \Ncell(G)\cdot \frac{1}{2\Ncell(G)}
+\;=\; \frac{1}{2}(R_0 + 1)^8,
+\]
+a contradiction. This proves \eqref{eq:ls-Q}.
+\end{proof}
+
+\subsection{Weil restriction and bounded-degree descent}
+\label{subsec:weil-res}
+
+Over characteristic-$0$ function fields \cite[\S11.3, (11.14)]{GG26}, Weil restriction used the isogeny invariance of the geometric Faltings height. Over number fields, $\hFal$ is not isogeny-invariant and $[K : \Q] \le d$ allows arbitrarily large $\Disc(K)$. The next standalone lemma removes all dependence on $\Disc(K)$ using R\'emond's superadditivity, Bost's lower bound, and Gaudron--R\'emond's minimal-isogeny theorem (cf.\ the related Faltings-height comparison for abelian subvarieties in \cite[Corollary~1.5]{GR14b}).
+
+\begin{lemma}[Uniform Faltings height comparison under Weil restriction]
+\label{lem:weil-res-height}
+Let $g, d \ge 1$ be integers, let $K$ be a number field of degree $d_K = [K : \Q] \le d$, let $A/K$ be a $g$-dimensional abelian variety, and put $A_1 := \Res_{K/\Q}(A)$. Let $A'_1 \subseteq A_1$ be an abelian subvariety defined over $\Q$ such that for some embedding $\sigma \colon K \hookrightarrow \widetilde{K}$ into the Galois closure $\widetilde{K}$ of $K/\Q$, the canonical projection $\pi_\sigma \colon (A_1)_{\widetilde{K}} \cong \prod_{\tau : K \hookrightarrow \widetilde{K}} A^\tau \to A^\sigma$ restricts to a surjective morphism $\pi_\sigma|_{A'_1} \colon (A'_1)_{\widetilde{K}} \twoheadrightarrow A^\sigma$. Then
+\begin{equation}
+\label{eq:wr-height}
+\max\bigl\{\hFal(A),\, 1\bigr\} \;\le\; C_{\mathrm{WR}}(g, d)\cdot \max\bigl\{\hFal(A'_1),\, 1\bigr\},
+\end{equation}
+where $C_{\mathrm{WR}}(g, d) \ge 1$ is the explicit constant
+\[
+C_0(g, d) := \max\bigl\{1 + \kappa_{\mathrm{Bost}}\, g(d - 1),\; \log(d!)\bigr\}, \qquad \alpha(g) := 2^{10} g^3,
+\]
+\[
+C_{\mathrm{WR}}(g, d) := C_0(g, d) + \alpha(g)\Bigl(32 g^2\log(14g) + \tfrac{1}{2}\log(d!) + \log C_0(g, d) + 1\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $g_1 := \dim A'_1$; by surjectivity of $\pi_\sigma|_{A'_1}$ and $A'_1 \subseteq A_1$, we have $g \le g_1 \le g d_K \le g d$. Since $\operatorname{char}(\widetilde{K}) = 0$, the closed subgroup $H_\sigma := \ker(\pi_\sigma|_{A'_1})$ is smooth, its identity component $K_\sigma := H_\sigma^\circ$ is a $\widetilde{K}$-abelian subvariety of $(A'_1)_{\widetilde{K}}$ of dimension $g_1 - g \le g(d - 1)$, and $Q_\sigma := (A'_1)_{\widetilde{K}} / K_\sigma$ is a $g$-dimensional abelian variety over $\widetilde{K}$ fitting into a short exact sequence
+\[
+0 \longrightarrow K_\sigma \longrightarrow (A'_1)_{\widetilde{K}} \longrightarrow Q_\sigma \longrightarrow 0
+\]
+together with a $\widetilde{K}$-isogeny $\bar{\pi}_\sigma \colon Q_\sigma \to A^\sigma$.
+
+By R\'emond's exact-sequence superadditivity \eqref{eq:remond-super} \cite[Corollary~1.2]{Rem22} and Bost's lower bound \eqref{eq:bost} ($\hFal(K_\sigma) \ge -\kappa_{\mathrm{Bost}}\, g(d - 1)$),
+\begin{equation}
+\label{eq:Qsigma-bound}
+\hFal(Q_\sigma) \;\le\; \hFal(A'_1) - \hFal(K_\sigma) \;\le\; \hFal(A'_1) + \kappa_{\mathrm{Bost}}\, g(d - 1).
+\end{equation}
+Both $Q_\sigma$ and $A^\sigma$ are $g$-dimensional $\widetilde{K}$-isogenous abelian varieties over $\widetilde{K}$, and $[\widetilde{K} : \Q] \le d_K! \le d!$. By Gaudron--R\'emond \cite[Theorem~1.4]{GR14b} (\eqref{eq:gr-omega}, using $h_F(Q_\sigma) = \hFal(Q_\sigma) - \frac{g}{2}\log\pi < \hFal(Q_\sigma)$), there exists a $\widetilde{K}$-isogeny $\phi \colon Q_\sigma \to A^\sigma$ of degree
+\[
+\deg(\phi) \;\le\; \Bigl((14g)^{64 g^2}\, d!\, \max\bigl\{\hFal(Q_\sigma),\; \log(d!),\; 1\bigr\}^2\Bigr)^{\alpha(g)}.
+\]
+By Galois invariance $\hFal(A) = \hFal(A^\sigma)$ and Faltings's isogeny inequality \eqref{eq:faltings-isog},
+\begin{equation}
+\label{eq:hA-isog}
+\hFal(A) \;\le\; \hFal(Q_\sigma) + \alpha(g)\Bigl(32 g^2\log(14g) + \tfrac{1}{2}\log(d!) + \log\max\bigl\{\hFal(Q_\sigma),\; \log(d!),\; 1\bigr\}\Bigr).
+\end{equation}
+Set $H'_1 := \max\{\hFal(A'_1), 1\} \ge 1$. By \eqref{eq:Qsigma-bound}, $\hFal(Q_\sigma) \le (1 + \kappa_{\mathrm{Bost}}\, g(d - 1)) H'_1 \le C_0(g, d) H'_1$, hence $\max\{\hFal(Q_\sigma), \log(d!), 1\} \le C_0(g, d) H'_1$. Substituting into \eqref{eq:hA-isog} and using $\log H'_1 \le H'_1$ and $1 \le H'_1$ gives
+\[
+\hFal(A) \;\le\; C_0(g, d) H'_1 + \alpha(g)\Bigl(32 g^2\log(14g) + \tfrac{1}{2}\log(d!) + \log C_0(g, d) + H'_1\Bigr) \;\le\; C_{\mathrm{WR}}(g, d)\, H'_1.
+\]
+Since $C_{\mathrm{WR}}(g, d) \ge 1$ and $H'_1 \ge 1$, we also have $1 \le C_{\mathrm{WR}}(g, d) H'_1$, proving \eqref{eq:wr-height}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lang-silverman}]
+Fix $g, d \ge 1$ and assume Hypothesis~(S$_{8gd}$). We first prove part~(1) \eqref{eq:ls-main}. Let $K$ be a number field of degree $d_K = [K : \Q] \le d$, let $A/K$ be a $g$-dimensional abelian variety, let $L$ be a symmetric ample line bundle on $A/K$, and let $P \in A(K)$ satisfy $\overline{\Z\cdot P}^{\Zar} = A$. If $d = 1$ (so $K = \Q$), Proposition~\ref{prop:ls-Q} already proves \eqref{eq:ls-main} with $\kappa(g, 1) > 0$.
+
+Assume $d \ge 2$ (noting that if $d_K = 1$, Proposition~\ref{prop:ls-Q} already gives the stronger constant $\kappa(g, 1) \ge \kappa(g, d)$) and put $A_1 := \Res_{K/\Q}(A)$ (dimension $g d_K \le g d$), with $P_1 \in A_1(\Q)$ corresponding to $P \in A(K)$. Over the Galois closure $\widetilde{K}$ of $K/\Q$, we have $(A_1)_{\widetilde{K}} \cong \prod_{\sigma : K \hookrightarrow \widetilde{K}} A^\sigma$ with projections $\pi_\sigma$ satisfying $\pi_\sigma(P_1) = P^\sigma$. The $\Gal(\widetilde{K}/\Q)$-invariant symmetric ample line bundle $\bigotimes_{\sigma} \pi_\sigma^*(L^\sigma)$ (whose rigidification at the $\Q$-rational origin $0 \in A_1(\Q)$ kills any Brauer obstruction to Galois descent) descends to a symmetric ample line bundle $L_1$ on $A_1/\Q$. By functoriality, base-change invariance, and Galois-conjugation invariance of the absolute canonical height \cite[Theorem~B.5.6]{HS00},
+\begin{equation}
+\label{eq:wr-can-height}
+\hhat_{L_1}(P_1) \;=\; \sum_{\sigma : K \hookrightarrow \widetilde{K}} \hhat_{L^\sigma}\bigl(\pi_\sigma(P_1)\bigr) \;=\; \sum_{\sigma : K \hookrightarrow \widetilde{K}} \hhat_{L^\sigma}(P^\sigma) \;=\; d_K\cdot \hhat_L(P).
+\end{equation}
+
+Let $G_1 := \overline{\Z\cdot P_1}^{\Zar} \subseteq A_1$ and let $A'_1 := G_1^\circ \subseteq A_1$ be its identity component, a $\Q$-abelian subvariety of dimension $g_1 \in \{1, \dots, g d_K\}$ (since $P$ has infinite order). In the quotient $A_1 / A'_1$ over $\Q$ (dimension $g d_K - g_1 < gd$), the image of $P_1$ is a $\Q$-torsion point of order $m' \ge 1$. Setting $B(0, 1) := 1$ and $B_{\max}(gd) := \max_{0 \le r \le gd} B(r, 1)$ from Theorem~\ref{thm:merel} (see~\eqref{eq:tors-Q}), we have $1 \le m' \le B_{\max}(gd)$.
+
+Put $P'_1 := [m'] P_1 \in A'_1(\Q)$ and $L'_1 := L_1|_{A'_1}$. Since $\Z\cdot P'_1$ has finite index in $\Z\cdot P_1$, $\overline{\Z\cdot P'_1}^{\Zar} = A'_1$. Applying Proposition~\ref{prop:ls-Q} to $(A'_1, L'_1, P'_1)$ over $\Q$ (dimension $g_1 \le gd$, using Hypothesis~(S$_{8gd}$)) and \eqref{eq:wr-can-height} gives
+\[
+d_K (m')^2\,\hhat_L(P) \;=\; (m')^2\,\hhat_{L_1}(P_1) \;=\; \hhat_{L'_1}(P'_1) \;\ge\; \kappa_{\min}(gd)\cdot \max\bigl\{\hFal(A'_1),\, 1\bigr\},
+\]
+where $\kappa_{\min}(gd) := \min_{1 \le r \le gd} \kappa(r, 1) > 0$.
+
+For the inclusion $\sigma \colon K \hookrightarrow \widetilde{K}$ (so $A^\sigma = A_{\widetilde{K}}$), the closed abelian subvariety $\pi_\sigma((A'_1)_{\widetilde{K}}) \subseteq A^\sigma$ contains $\pi_\sigma(\Z\cdot P'_1) = \Z\cdot [m']P^\sigma$, which is Zariski dense in $A^\sigma$ because $\overline{\Z\cdot P}^{\Zar} = A$ and $[m']$ is surjective. Thus $\pi_\sigma|_{A'_1} \colon (A'_1)_{\widetilde{K}} \twoheadrightarrow A^\sigma$ is surjective, so Lemma~\ref{lem:weil-res-height} yields $\max\{\hFal(A), 1\} \le C_{\mathrm{WR}}(g, d)\max\{\hFal(A'_1), 1\}$. Combining with $d_K \le d$ and $m' \le B_{\max}(gd)$ proves \eqref{eq:ls-main} with
+\[
+\kappa(g, d) \;:=\; \frac{\kappa_{\min}(gd)}{d\, B_{\max}(gd)^2\, C_{\mathrm{WR}}(g, d)} \;>\; 0 \qquad (d \ge 2).
+\]
+
+To prove part~(2) \eqref{eq:ls-nt}, let $P \in A(K) \setminus A(K)_{\tors}$, let $G_0 := \overline{\Z\cdot P}^{\Zar} \subseteq A$, and let $A' := G_0^\circ \subseteq A$, a $K$-abelian subvariety of dimension $g' \in \{1, \dots, g\}$. In the quotient $A/A'$ (dimension $g - g'$), the image of $P$ is a $K$-torsion point of order $m_0 \le B(g - g', d)$ by Theorem~\ref{thm:merel} (setting $B(0, d) := 1$). Then $P_0 := [m_0]P \in A'(K)$ satisfies $\overline{\Z\cdot P_0}^{\Zar} = A'$, and $L|_{A'}$ is symmetric ample on $A'/K$. Applying part~(1) to $(A', L|_{A'}, P_0)$ gives
+\[
+m_0^2\,\hhat_L(P) \;=\; \hhat_{L|_{A'}}(P_0) \;\ge\; \kappa(g', d)\cdot \max\bigl\{\hFal(A'),\, 1\bigr\}.
+\]
+Setting $\kappa_{\mathrm{nt}}(g, d) := \min_{1 \le g' \le g} \kappa(g', d) / B(g - g', d)^2 > 0$ establishes \eqref{eq:ls-nt}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:combined-oai}]
+Building on \cite[Theorems~B and~14.1]{OAI26}, our companion preprint \cite[Corollary~1.2(1), eq.~(1.4)]{Goe26a} establishes Hypothesis~\textup{(S$_r$)} for every integer $r \ge 1$ with $C_1^{\Q}(g') = (g' + 1)/2$ (absorbing the fixed finite sets $S_{G'}$ of \cite[\S2.2]{Goe26a} into $C_2(g')$). Applying Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} yields Corollary~\ref{cor:combined-oai} immediately.
+\end{proof}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} establish---reproving every required Arakelov and degree step self-containedly from published, peer-reviewed external literature---that any linear generalized Szpiro inequality over $\Q$ of the shape \eqref{eq:szpiro-Q} implies both higher-dimensional Merel uniform torsion boundedness and the full uniform Lang--Silverman canonical height lower bound conjecture across all dimensions, bounded-degree number fields, polarizations, and reduction types, via a direct Arakelov proof independent of Coleman's conjecture. Building on the unrefereed December 2026 preprints \cite[Corollary~1.2(1)]{Goe26a} and \cite{OAI26}, Corollary~\ref{cor:combined-oai} deduces both conjectures in full.
+
+Two natural boundaries of our method suggest concrete open questions for future work.
+
+\smallskip\noindent\textbf{Open Question 6.1 (Explicit and polynomial dependence of $B(g, d)$ and $\kappa(g, d)$).}\nopagebreak\par\smallskip\noindent
+Our internal reductions in Sections~\ref{sec:jets}--\ref{sec:lang-silverman} produce explicit recursive formulas for $B(g, d)$, $\kappa(g, d)$, and $\kappa_{\mathrm{nt}}(g, d)$ in terms of $C_1^{\Q}(r)$, $C_2(r)$, and the level degrees $D_{8r} = \#\GSp_{16r}(\Z/n_{8r}\Z)$, so any effective proof of \eqref{eq:szpiro-Q} (cf.\ \cite[Open Question~6.1]{Goe26a} for $g \ge 2$) automatically makes our bounds effective. However, even before the dimension recursion in Theorem~\ref{thm:merel} over $0 \le r \le 8gd$, the level degree $D_{8r}$ reaches $D_{64gd}$ at $r = 8gd$ and already grows super-exponentially in $(g, d)$---in contrast to Parent's single-exponential bound in $d$ for prime-power torsion orders when $g = 1$ \cite{Par99} and the conjectured polynomial dependence on $d$ in Merel's problem. Given effective constants in \eqref{eq:szpiro-Q}, can the level-field, dimension-induction, Zarhin, and Weil-restriction steps be tightened to yield single-exponential or polynomial-in-$d$ bounds for $\#A(K)_{\tors}$ and $\kappa(g, d)^{-1}$?
+
+\smallskip\noindent\textbf{Open Question 6.2 (Dimension amplification and bounded-degree non-semistable small points).}\nopagebreak\par\smallskip\noindent
+Two concrete limitations reflect our descent to $\Q$ in Sections~\ref{sec:jets}--\ref{sec:lang-silverman}. First, Theorems~\ref{thm:merel} and~\ref{thm:lang-silverman} deduce bounds for $g$-dimensional abelian varieties over degree-$\le d$ fields from Hypothesis~\textup{(S$_{8gd}$)} over $\Q$; can one eliminate this $g \mapsto 8gd$ dimension amplification and deduce both conjectures directly over $K$ from a dimension-$g$ generalized Szpiro inequality over $K$? Second, the mixed-characteristic $\calI^n$ jet engine of Section~\ref{sec:jets} relies critically on $\Q$-rationality of $x \in \Gamma^{[\le g]}$ so that $x$ reduces into the inertia-fixed locus $Z = A_s^I$ and all Galois conjugates share the same vanishing order; to what extent can this non-semistable jet construction be extended to yield a uniform coset cover by proper abelian subvarieties for bounded-degree small algebraic points at the ambient Faltings-height scale across varying non-semistable abelian varieties (since a bare point-count bound fails already on products $E \times F$ with fixed non-torsion $P \in E(\Q)$ and $\hFal(F) \to \infty$)?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begingroup\raggedbottom
+\begin{thebibliography}{99}
+
+\bibitem[AVA17]{AVA17}
+D.~Abramovich and A.~V\'arilly-Alvarado,
+\emph{Level structures on abelian varieties and Vojta's conjecture}
+(with an appendix by K.~Madapusi Pera),
+Compos.\ Math.\ \textbf{153} (2017), no.~2, 373--394.
+
+\bibitem[AVA18]{AVA18}
+D.~Abramovich and A.~V\'arilly-Alvarado,
+\emph{Level structures on abelian varieties, Kodaira dimensions, and Lang's conjecture},
+Adv.\ Math.\ \textbf{329} (2018), 523--540.
+
+\bibitem[Bos96]{Bos96}
+J.-B.~Bost,
+\emph{Intrinsic heights of stable varieties and abelian varieties},
+Duke Math.\ J.\ \textbf{82} (1996), no.~1, 21--70.
+
+\bibitem[BGJK25]{BGJK25}
+J.~I.~Burgos~Gil, W.~Gubler, P.~Jell, and K.~K\"unnemann,
+\emph{Pluripotential theory for tropical toric varieties and non-Archimedean Monge--Amp\`ere equations},
+Kyoto J.\ Math.\ \textbf{65} (2025), no.~1, 55--152
+(preprint \texttt{arXiv:2102.07392}).
+
+\bibitem[CT12a]{CT12a}
+A.~Cadoret and A.~Tamagawa,
+\emph{A uniform open image theorem for $\ell$-adic representations, I},
+Duke Math.\ J.\ \textbf{161} (2012), no.~13, 2605--2634.
+
+\bibitem[CT12b]{CT12b}
+A.~Cadoret and A.~Tamagawa,
+\emph{Uniform boundedness of $p$-primary torsion of abelian schemes},
+Invent.\ Math.\ \textbf{188} (2012), no.~1, 83--125.
+
+\bibitem[CM24]{CM24}
+H.~Chen and A.~Moriwaki,
+\emph{Positivity in Arakelov Geometry over Adelic Curves: Hilbert--Samuel Formula and Equidistribution Theorem},
+Progress in Mathematics \textbf{355}, Birkh\"auser, Cham, 2024
+(preprint version: \emph{Hilbert--Samuel formula and positivity over adelic curves}, \texttt{arXiv:2207.02033}).
+
+\bibitem[Dav93]{Dav93}
+S.~David,
+\emph{Minorations de hauteurs sur les vari\'et\'es ab\'eliennes},
+Bull.\ Soc.\ Math.\ France \textbf{121} (1993), no.~4, 509--544.
+
+\bibitem[Dav97]{Dav97}
+S.~David,
+\emph{Points de petite hauteur sur les courbes elliptiques},
+J.\ Number Theory \textbf{64} (1997), no.~1, 104--129.
+
+\bibitem[DH00]{DH00}
+S.~David and M.~Hindry,
+\emph{Minoration de la hauteur de N\'eron--Tate sur les vari\'et\'es ab\'eliennes de type C.M.},
+J.\ Reine Angew.\ Math.\ \textbf{529} (2000), 1--74.
+
+\bibitem[DZ26]{DZ26}
+P.~Dolce and F.~Zucconi,
+\emph{Uniform bounds for singularities of curves in abelian varieties},
+preprint (December 8, 2026), \texttt{arXiv:2612.13526v1}.
+
+\bibitem[EHK12]{EHK12}
+J.~S.~Ellenberg, C.~Hall, and E.~Kowalski,
+\emph{Expander graphs, gonality, and variation of Galois representations},
+Duke Math.\ J.\ \textbf{161} (2012), no.~7, 1233--1275.
+
+\bibitem[Fal83]{Fal83}
+G.~Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent.\ Math.\ \textbf{73} (1983), no.~3, 349--366.
+
+\bibitem[GG26]{GG26}
+Z.~Gao and K.~Gu,
+\emph{Uniformity in rational torsion and small points on abelian varieties},
+preprint (August 31, 2026), \texttt{arXiv:2608.22285v2}.
+
+\bibitem[Gau08]{Gau08}
+\'E.~Gaudron,
+\emph{Pentes des fibr\'es vectoriels ad\'eliques sur un corps global},
+Rend.\ Semin.\ Mat.\ Univ.\ Padova \textbf{119} (2008), 21--95.
+
+\bibitem[Gau19]{Gau19}
+\'E.~Gaudron,
+\emph{Some explicit computations in Arakelov geometry of abelian varieties},
+J.\ Ramanujan Math.\ Soc.\ \textbf{34} (2019), no.~4, 433--447.
+
+\bibitem[GR14a]{GR14a}
+\'E.~Gaudron and G.~R\'emond,
+\emph{Th\'eor\`eme des p\'eriodes et degr\'es minimaux d'isog\'enies},
+Comment.\ Math.\ Helv.\ \textbf{89} (2014), no.~2, 343--403.
+
+\bibitem[GR14b]{GR14b}
+\'E.~Gaudron and G.~R\'emond,
+\emph{Polarisations et isog\'enies},
+Duke Math.\ J.\ \textbf{163} (2014), no.~11, 2057--2108.
+
+\bibitem[GR25]{GR25}
+\'E.~Gaudron and G.~R\'emond,
+\emph{Nombre de petits points sur une vari\'et\'e ab\'elienne},
+J.\ Inst.\ Math.\ Jussieu \textbf{24} (2025), no.~3, 705--761.
+
+\bibitem[Goe26a]{Goe26a}
+{\raggedright
+D.~Goel,
+\emph{Hindry's (2007) generalized Szpiro conjecture holds in all dimensions},
+preprint (December 12, 2026), Zenodo \url{https://doi.org/10.5281/zenodo.25143999}
+(source: \url{https://github.com/david44hello/paper_hindry-2007-generalized-szpiro-all-dimensions})\par}
+
+\bibitem[SGA7]{SGA7}
+A.~Grothendieck,
+\emph{Mod\`eles de N\'eron et monodromie},
+in \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA~7~I)},
+Lecture Notes in Math.\ \textbf{288}, Springer-Verlag, Berlin, 1972, Expos\'e~IX, pp.~313--523.
+
+\bibitem[GS23]{GS23}
+W.~Gubler and S.~Stadl\"oder,
+\emph{Monge--Amp\`ere measures for toric metrics on abelian varieties},
+Publ.\ Math.\ Besan\c{c}on Alg\`ebre Th\'eor.\ Nr.\ (2023), 49--84
+(preprint \texttt{arXiv:2204.12179}).
+
+\bibitem[Hin07]{Hin07}
+M.~Hindry,
+\emph{Why is it difficult to compute the Mordell--Weil group?},
+in \emph{Diophantine Geometry},
+CRM Series \textbf{4}, Edizioni della Normale, Pisa, 2007, pp.~197--219.
+
+\bibitem[HS88]{HS88}
+M.~Hindry and J.~H.~Silverman,
+\emph{The canonical height and integral points on elliptic curves},
+Invent.\ Math.\ \textbf{93} (1988), no.~2, 419--450.
+
+\bibitem[HS00]{HS00}
+M.~Hindry and J.~H.~Silverman,
+\emph{Diophantine Geometry: An Introduction},
+Graduate Texts in Mathematics \textbf{201},
+Springer-Verlag, New York, 2000.
+
+\bibitem[Hua26]{Hua26}
+C.~Huang,
+\emph{Differential algebra and rational torsion points on abelian varieties},
+preprint (December 5, 2026), \texttt{arXiv:2612.08671v1}.
+
+\bibitem[JSX26]{JSX26}
+Z.~Ji, J.~Song, and J.~Xie,
+\emph{A geometric approach to the uniform boundedness of $\ell$-primary torsion points},
+preprint (November 14, 2026), \texttt{arXiv:2601.15089v2}.
+
+\bibitem[dJS22]{dJS22}
+R.~de~Jong and F.~Shokrieh,
+\emph{Faltings height and N\'eron--Tate height of a theta divisor},
+Compos.\ Math.\ \textbf{158} (2022), no.~1, 1--32.
+
+\bibitem[Kam92]{Kam92}
+S.~Kamienny,
+\emph{Torsion points on elliptic curves and $q$-coefficients of modular forms},
+Invent.\ Math.\ \textbf{109} (1992), no.~2, 221--229.
+
+\bibitem[KM95]{KM95}
+S.~Kamienny and B.~Mazur,
+\emph{Rational torsion of prime order in elliptic curves over number fields}
+(with an appendix by A.~Granville),
+in \emph{Columbia University Number Theory Seminar (New York, 1992)},
+Ast\'erisque \textbf{228} (1995), pp.~81--100.
+
+\bibitem[Lan78]{Lan78}
+S.~Lang,
+\emph{Elliptic Curves: Diophantine Analysis},
+Grundlehren der mathematischen Wissenschaften \textbf{231},
+Springer-Verlag, Berlin--Heidelberg--New York, 1978.
+
+\bibitem[Lin26]{Lin26}
+F.~Lin,
+\emph{Uniform boundedness of rational torsion for abelian varieties over global function fields},
+preprint (December 8, 2026), \mbox{\url{https://hexagonmath.org/2612.00754}}
+
+\bibitem[LY26]{LY26}
+N.~Looper and J.~W.~Yap,
+\emph{Uniform boundedness of small points on abelian varieties over function fields},
+preprint (March 24, 2026), \texttt{arXiv:2603.23396v1}.
+
+\bibitem[Maz77]{Maz77}
+B.~Mazur,
+\emph{Modular curves and the Eisenstein ideal},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{47} (1977), 33--186.
+
+\bibitem[Mer96]{Mer96}
+L.~Merel,
+\emph{Bornes pour la torsion des courbes elliptiques sur les corps de nombres},
+Invent.\ Math.\ \textbf{124} (1996), no.~1--3, 437--449.
+
+\bibitem[Nak07]{Nak07}
+M.~Nakamaye,
+\emph{Multiplicity estimates on commutative algebraic groups},
+J.\ Reine Angew.\ Math.\ \textbf{607} (2007), 217--235.
+
+\bibitem[OAI26]{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint (December 11, 2026; commit \texttt{0a7d702}),\newline \mbox{\url{https://github.com/openai/math}}
+
+\bibitem[OSZ21]{OSZ21}
+M.~Orr, A.~N.~Skorobogatov, and Yu.~G.~Zarhin,
+\emph{On uniformity conjectures for abelian varieties and K3 surfaces},
+Amer.\ J.\ Math.\ \textbf{143} (2021), no.~6, 1665--1702.
+
+\bibitem[Par99]{Par99}
+P.~Parent,
+\emph{Bornes effectives pour la torsion des courbes elliptiques sur les corps de nombres},
+J.\ Reine Angew.\ Math.\ \textbf{506} (1999), 85--116.
+
+\bibitem[Paz10]{Paz10}
+F.~Pazuki,
+\emph{Remarques sur une conjecture de Lang},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{22} (2010), no.~1, 161--179.
+
+\bibitem[Paz12]{Paz12}
+F.~Pazuki,
+\emph{Theta height and Faltings height},
+Bull.\ Soc.\ Math.\ France \textbf{140} (2012), no.~1, 19--49.
+
+\bibitem[Paz13]{Paz13}
+F.~Pazuki,
+\emph{Minoration de la hauteur de N\'eron--Tate sur les surfaces ab\'eliennes},
+Manuscripta Math.\ \textbf{142} (2013), no.~1--2, 61--99.
+
+\bibitem[Pet06]{Pet06}
+C.~Petsche,
+\emph{Small rational points on elliptic curves over number fields},
+New York J.\ Math.\ \textbf{12} (2006), 257--268.
+
+\bibitem[Poo12]{Poo12}
+B.~Poonen,
+\emph{Uniform boundedness of rational points and preperiodic points},
+preprint (2012), \texttt{arXiv:1206.7104}.
+
+\bibitem[Ray85]{Ray85}
+M.~Raynaud,
+\emph{Hauteurs et isog\'enies},
+in \emph{S\'eminaire sur les pinceaux arithm\'etiques: la conjecture de Mordell},
+Ast\'erisque \textbf{127} (1985), pp.~199--234.
+
+\bibitem[Rem18]{Rem18}
+G.~R\'emond,
+\emph{Conjectures uniformes sur les vari\'et\'es ab\'eliennes},
+Q.\ J.\ Math.\ \textbf{69} (2018), no.~2, 459--486.
+
+\bibitem[Rem22]{Rem22}
+G.~R\'emond,
+\emph{Propri\'et\'es de la hauteur de Faltings},
+Ann.\ Sc.\ Norm.\ Super.\ Pisa Cl.\ Sci.\ (5) \textbf{23} (2022), no.~3, 1589--1596.
+
+\bibitem[ST68]{ST68}
+J.-P.~Serre and J.~Tate,
+\emph{Good reduction of abelian varieties},
+Ann.\ of Math.\ (2) \textbf{88} (1968), 492--517.
+
+\bibitem[Sil88]{Sil88}
+A.~Silverberg,
+\emph{Torsion points on abelian varieties of CM-type},
+Compos.\ Math.\ \textbf{68} (1988), no.~3, 241--249.
+
+\bibitem[Sil81]{Sil81}
+J.~H.~Silverman,
+\emph{Lower bound for the canonical height on elliptic curves},
+Duke Math.\ J.\ \textbf{48} (1981), no.~3, 633--648.
+
+\bibitem[Sil84]{Sil84}
+J.~H.~Silverman,
+\emph{Lower bounds for height functions},
+Duke Math.\ J.\ \textbf{51} (1984), no.~2, 395--403.
+
+\bibitem[Zar74]{Zar74}
+Yu.~G.~Zarhin,
+\emph{A remark on endomorphisms of abelian varieties over function fields of finite characteristic},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{38} (1974), 471--474.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
