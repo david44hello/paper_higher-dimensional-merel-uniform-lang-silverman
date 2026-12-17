@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "MerelLS.box_coset_card_le",
+    "MerelLS.z8_box_union_obstruction",
+    "MerelLS.thm_1_1_merel",
+    "MerelLS.thm_1_2_lang_silverman",
+    "MerelLS.cor_1_3_combined_oai"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
